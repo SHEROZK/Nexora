@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import { motion, motionSpeed, site, siteUrl } from "@/config/site";
@@ -10,6 +11,8 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CommandPalette } from "@/components/navigation/CommandPalette";
 import { Analytics } from "@vercel/analytics/next";
+import { MetaPixel } from "@/components/analytics/MetaPixel";
+import { metaPixelId } from "@/lib/metaPixel";
 import "./globals.css";
 
 // Display: a grotesque with ink traps and a width axis, set condensed and heavy for the poster type.
@@ -112,6 +115,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <CommandPalette />
         <JsonLd data={siteSchema(services)} />
         <Analytics />
+        {metaPixelId && (
+          <Suspense fallback={null}>
+            <MetaPixel id={metaPixelId} />
+          </Suspense>
+        )}
       </body>
     </html>
   );

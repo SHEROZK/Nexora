@@ -15,6 +15,7 @@ import {
   type ContactInput,
 } from "@/lib/contact";
 import { cn } from "@/lib/cn";
+import { track } from "@/lib/metaPixel";
 
 /** Service ids from the services page, mapped to the closest enquiry type. */
 const TOPICS: Record<string, string> = {
@@ -92,6 +93,7 @@ export function ContactForm({ serverDelivery }: { serverDelivery: boolean }) {
 
       if (response.ok && result.ok) {
         setPhase({ name: "sent" });
+        track("Lead");
         setValues(empty);
         return;
       }
