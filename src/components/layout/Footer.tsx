@@ -95,7 +95,10 @@ export function Footer() {
 
       <div className="shell flex flex-col gap-4 border-t border-line py-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="t-data text-fg-3">
-          © {site.name} · {site.location} · Set in Bricolage Grotesque and Instrument Sans · Built with Next.js and GSAP
+          © {site.name} · {site.location} · Set in Bricolage Grotesque and Instrument Sans · Built with Next.js and GSAP ·{" "}
+          <Link href="/privacy" className="link-quiet pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
+            Privacy
+          </Link>
         </p>
         <BackToTop />
       </div>
