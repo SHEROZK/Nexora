@@ -58,7 +58,7 @@ export function AboutPhoto({ tag }: { tag: string }) {
         <div className="ab-photo__mount">
           <span className="ab-photo__board" />
           <span className="ab-photo__print">
-            <Image src="/ember/ember-about-studio.webp" alt="" fill sizes="(max-width: 1000px) 80vw, 520px" className="object-cover" priority />
+            <Image src="/ember/founder-portrait.webp" alt="Sheroze Khan, founder and developer of Nexora" fill sizes="(max-width: 1000px) 80vw, 520px" className="object-cover" priority />
           </span>
           <span className="ab-photo__tag em-label">{tag}</span>
         </div>

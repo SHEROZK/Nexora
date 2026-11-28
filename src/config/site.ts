@@ -50,8 +50,8 @@ export const site = {
   founder: {
     name: "Sheroze Khan",
     role: "Founder and developer",
-    /** Not provided yet. Put a square photo in /public and set e.g. "/founder.webp". */
-    photo: null as string | null,
+    /** A square portrait in /public. */
+    photo: "/founder.webp" as string | null,
   },
 
   /** Not provided yet. A Cal.com or Calendly link for 20-minute calls; the button is hidden while null. */

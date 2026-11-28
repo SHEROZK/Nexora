@@ -108,9 +108,9 @@ function DubaiClock() {
 }
 
 /**
- * About: the studio in a 3D frame that turns toward the pointer, with an ID card on it; the story and the facts;
+ * About: the founder's portrait in a 3D frame that turns toward the pointer, with an ID card on it; the story and the facts;
  * the numbers counting up from the real project list; the toolbox grouped by layer with real icons and how many
- * projects use each; and the principles over a wide photograph of the workspace.
+ * projects use each; and the principles over a wide photograph of the studio.
  */
 export function EmberAbout({ name, role, intro, background, facts, principles, usage, stats, available, availability }: Props) {
   const root = useRef<HTMLElement>(null);
@@ -205,8 +205,8 @@ export function EmberAbout({ name, role, intro, background, facts, principles, u
             <div className="em-ab__tilt">
               <div className="em-ab__frame">
                 <Image
-                  src="/ember/ember-about-studio.webp"
-                  alt="A developer's desk in a Dubai studio at golden hour, the skyline through the window"
+                  src="/ember/founder-portrait.webp"
+                  alt={`${name}, ${role}`}
                   fill
                   sizes="(max-width: 1000px) 90vw, 520px"
                   className="object-cover"
@@ -306,8 +306,8 @@ export function EmberAbout({ name, role, intro, background, facts, principles, u
         {/* 4. How the work is done, over the workspace. */}
         <div className="em-ab__band">
           <Image
-            src="/ember/ember-about-desk.webp"
-            alt="A workstation with a code editor, a dashboard and a notebook of system sketches"
+            src="/ember/ember-about-studio.webp"
+            alt="A desk in a Dubai studio at golden hour, the skyline through the window"
             fill
             sizes="100vw"
             className="object-cover"
