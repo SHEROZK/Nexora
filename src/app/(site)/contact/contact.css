@@ -1,0 +1,276 @@
+/* Ember · Contact. Scoped under the Ember wrapper. */
+
+[data-direction="ember"] .ct-head {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+  min-height: min(92svh, 56rem);
+}
+@media (min-width: 1000px) {
+  [data-direction="ember"] .ct-head {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 4rem;
+  }
+}
+
+/* ---------------------------------------------------------------- the envelope */
+[data-direction="ember"] .ct-env {
+  perspective: 1500px;
+  padding-top: 9rem;
+  display: grid;
+  place-items: center;
+}
+[data-direction="ember"] .ct-env__body {
+  position: relative;
+  width: min(28rem, 88%);
+  aspect-ratio: 1.55;
+  transform: rotateX(14deg) rotateZ(-4deg);
+  transform-origin: 50% 80%;
+}
+[data-direction="ember"] .ct-env__back,
+[data-direction="ember"] .ct-env__pocket,
+[data-direction="ember"] .ct-env__flap {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.9rem;
+}
+[data-direction="ember"] .ct-env__back {
+  z-index: 0;
+  background: var(--em-blood);
+  box-shadow: 0 60px 70px -40px rgb(26 25 22 / 0.55);
+}
+[data-direction="ember"] .ct-env__letter {
+  position: absolute;
+  z-index: 1;
+  left: 6%;
+  right: 6%;
+  top: 8%;
+  height: 120%;
+  padding: 1.25rem 1.4rem;
+  border-radius: 0.6rem;
+  background:
+    linear-gradient(rgb(26 25 22 / 0.07) 1px, transparent 1px) 0 2.6rem / 100% 1.85rem,
+    var(--em-paper);
+  box-shadow: 0 0 0 1px rgb(26 25 22 / 0.08);
+  transform: translateY(-62%);
+}
+[data-direction="ember"] .ct-env.is-live .ct-env__letter {
+  transform: none;
+}
+[data-direction="ember"] .ct-env__letter ul {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.9rem;
+}
+[data-direction="ember"] .ct-env__letter li {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+[data-direction="ember"] .ct-env__letter li span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding-top: 0.2rem;
+  color: var(--em-blood);
+}
+[data-direction="ember"] .ct-env__pocket {
+  z-index: 2;
+  background: linear-gradient(rgb(26 25 22 / 0.2), rgb(26 25 22 / 0.2)), var(--em-blood);
+  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+  box-shadow: inset 0 1px 0 rgb(239 233 223 / 0.1);
+}
+[data-direction="ember"] .ct-env__pocket::after {
+  content: "";
+}
+[data-direction="ember"] .ct-env__flap {
+  z-index: 0;
+  bottom: auto;
+  height: 62%;
+  background: linear-gradient(rgb(239 233 223 / 0.08), rgb(239 233 223 / 0.08)), var(--em-blood);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: 50% 0%;
+  transform: perspective(900px) rotateX(178deg);
+}
+[data-direction="ember"] .ct-env.is-live .ct-env__flap {
+  z-index: 3;
+  transform: none;
+}
+[data-direction="ember"] .ct-env__seal {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 56%;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin: -1.3rem 0 0 -1.3rem;
+  border-radius: 50%;
+  background: var(--em-ink);
+  box-shadow:
+    inset 0 0 0 3px rgb(239 233 223 / 0.18),
+    0 6px 14px -6px rgb(26 25 22 / 0.7);
+}
+
+/* ---------------------------------------------------------------- form + channels */
+[data-direction="ember"] .ct-main {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: clamp(3rem, 8vh, 5rem) clamp(6rem, 14vh, 9rem);
+  border-top: 1px solid var(--em-line);
+}
+@media (min-width: 1000px) {
+  [data-direction="ember"] .ct-main {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+  }
+  [data-direction="ember"] .ct-aside {
+    position: sticky;
+    top: 6.5rem;
+  }
+}
+[data-direction="ember"] .ct-form {
+  perspective: 1800px;
+}
+[data-direction="ember"] .ct-form__card {
+  border-radius: 1.75rem;
+  background: var(--em-paper-2);
+  box-shadow:
+    0 0 0 1px rgb(26 25 22 / 0.08),
+    0 70px 100px -70px rgb(26 25 22 / 0.6);
+  padding: 0 clamp(1.25rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.5rem);
+  transform-style: preserve-3d;
+}
+[data-direction="ember"] .ct-form__bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-inline: calc(clamp(1.25rem, 3vw, 2.5rem) * -1);
+  margin-bottom: 1.75rem;
+  padding: 1rem clamp(1.25rem, 3vw, 2.5rem);
+  border-bottom: 1px solid var(--em-line);
+}
+/* The shared form, softened into the Ember look. */
+[data-direction="ember"] .ct-form__card input,
+[data-direction="ember"] .ct-form__card select,
+[data-direction="ember"] .ct-form__card textarea {
+  border-width: 1px;
+  border-radius: 0.85rem;
+  background: var(--em-paper);
+  transition:
+    border-color 200ms,
+    box-shadow 300ms;
+}
+[data-direction="ember"] .ct-form__card input:focus,
+[data-direction="ember"] .ct-form__card select:focus,
+[data-direction="ember"] .ct-form__card textarea:focus {
+  border-color: var(--em-blood);
+  box-shadow: 0 0 0 4px rgb(138 43 29 / 0.14);
+}
+[data-direction="ember"] .ct-form__card label {
+  font-weight: 500;
+}
+[data-direction="ember"] .ct-form__card [role="status"] {
+  border-radius: 1rem;
+}
+[data-direction="ember"] .ct-form__card.is-sent {
+  background: var(--em-paper);
+}
+
+[data-direction="ember"] .ct-aside {
+  display: grid;
+  gap: 1rem;
+}
+[data-direction="ember"] .ct-tile {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.4rem 1.5rem;
+  border-radius: 1.4rem;
+  background: var(--em-paper-2);
+  box-shadow: 0 0 0 1px rgb(26 25 22 / 0.08);
+  transition:
+    transform 600ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 600ms;
+}
+[data-direction="ember"] a.ct-tile:hover {
+  transform: perspective(900px) rotateX(6deg) translateY(-4px);
+  box-shadow:
+    0 0 0 1px rgb(26 25 22 / 0.08),
+    0 30px 40px -28px rgb(26 25 22 / 0.55);
+}
+[data-direction="ember"] .ct-tile--blood {
+  background: var(--em-blood);
+  color: var(--em-paper);
+}
+[data-direction="ember"] .ct-tile--ink {
+  background: var(--em-ink);
+  color: var(--em-paper);
+}
+[data-direction="ember"] .ct-tile--blood .em-label,
+[data-direction="ember"] .ct-tile--ink .em-label {
+  color: rgb(239 233 223 / 0.65);
+}
+[data-direction="ember"] .ct-tile__main {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 80%;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+[data-direction="ember"] .ct-tile__email {
+  text-transform: none;
+  font-size: clamp(1.1rem, 1.6vw, 1.45rem);
+  overflow-wrap: anywhere;
+}
+[data-direction="ember"] .ct-tile__status {
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+}
+[data-direction="ember"] .ct-tile__note {
+  font-size: 0.9375rem;
+  color: rgb(239 233 223 / 0.7);
+}
+[data-direction="ember"] .ct-dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--em-paper);
+  box-shadow: 0 0 0 4px rgb(239 233 223 / 0.18);
+}
+[data-direction="ember"] .ct-dot[data-open="true"] {
+  background: var(--em-blood);
+  box-shadow: 0 0 0 4px rgb(138 43 29 / 0.45);
+}
+[data-direction="ember"] .ct-tile__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+[data-direction="ember"] .ct-tile__links a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  font-weight: 600;
+  transition: color 200ms;
+}
+[data-direction="ember"] .ct-tile__links a:hover {
+  color: var(--em-blood);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-direction="ember"] .ct-env__body {
+    transform: rotateX(10deg) rotateZ(-3deg);
+  }
+}
+@media (max-width: 639px) {
+  [data-direction="ember"] .ct-env {
+    padding-top: 13rem;
+  }
+  [data-direction="ember"] .ct-env__letter {
+    transform: translateY(-80%);
+  }
+}

@@ -7,8 +7,6 @@ import { cn } from "@/lib/cn";
 import { siteSchema, siteTitle } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { MotionProvider } from "@/components/motion/MotionProvider";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
 import { CommandPalette } from "@/components/navigation/CommandPalette";
 import { Analytics } from "@vercel/analytics/next";
 import { MetaPixel } from "@/components/analytics/MetaPixel";
@@ -92,6 +90,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={cn(bricolage.variable, instrumentSans.variable, jetbrains.variable)}
       data-reveal-style={motion.reveal}
+      data-scroll-behavior="smooth"
       style={{ "--speed": motionSpeed } as React.CSSProperties}
       suppressHydrationWarning
     >
@@ -105,13 +104,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <MotionProvider>
-          <Header />
-          <main id="main" tabIndex={-1} className="flex-1 outline-none">
-            {children}
-          </main>
-          <Footer />
-        </MotionProvider>
+        {/* Each route group draws its own frame and <main>: (site) the Ember shell, (panel) the old header and footer. */}
+        <MotionProvider>{children}</MotionProvider>
         <CommandPalette />
         <JsonLd data={siteSchema(services)} />
         <Analytics />

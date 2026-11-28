@@ -1,0 +1,71 @@
+/* Shared by the Ember inner pages (experiments, about, contact). Scoped under the Ember wrapper. */
+
+[data-direction="ember"] .kt-title {
+  font-size: clamp(3rem, 8.4vw, 9rem);
+  line-height: 0.88;
+  perspective: 900px;
+}
+[data-direction="ember"] .kt-word {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+  vertical-align: top;
+}
+[data-direction="ember"] .kt-word > span {
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+
+/* The top of an inner page: clear of the fixed bar, a full first screen on desktop. */
+[data-direction="ember"] .ep-head {
+  position: relative;
+  padding-top: clamp(7.5rem, 16vh, 10rem);
+  padding-bottom: clamp(3rem, 8vh, 5rem);
+}
+[data-direction="ember"] .ep-lead {
+  max-width: 46ch;
+  font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--em-fg-2);
+}
+[data-direction="ember"] .ep-rule {
+  border-top: 1px solid var(--em-line);
+}
+
+/* The global site tokens, folded into the Ember palette, for shared components hosted on these pages. */
+[data-direction="ember"] .ep-tokens {
+  --paper: #efe9df;
+  --ink: #1a1916;
+  --cobalt: #8a2b1d;
+  --red: #8a2b1d;
+  --yellow: #e6dfd2;
+  --surface: #efe9df;
+  --surface-2: #e6dfd2;
+  --fg: #1a1916;
+  --fg-2: #3a3731;
+  --fg-3: #6b655c;
+  --line: rgb(26 25 22 / 0.16);
+  --line-strong: #1a1916;
+  --accent: #8a2b1d;
+  --accent-fg: #efe9df;
+  --refuse: #8a2b1d;
+  color: var(--fg);
+}
+[data-direction="ember"] .ep-tokens .btn {
+  border-radius: 999px;
+  border-width: 1.5px;
+}
+[data-direction="ember"] .ep-tokens .t-title,
+[data-direction="ember"] .ep-tokens .t-display {
+  font-family: var(--font-display);
+  font-stretch: 80%;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-direction="ember"] .kt-word > span {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

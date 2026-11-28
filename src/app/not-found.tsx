@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { featuredProjects } from "@/content/projects";
+import { EmberShell } from "@/components/ember/EmberShell";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
+    <EmberShell>
     <div className="shell flex min-h-[100svh] flex-col justify-center py-[calc(var(--spacing-header)+3rem)]">
       <h1 className="t-display max-w-[16ch]">
         Nothing <em className="accent">lives</em> at this address
@@ -37,5 +39,6 @@ export default function NotFound() {
         </Link>
       </div>
     </div>
+    </EmberShell>
   );
 }
