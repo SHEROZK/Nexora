@@ -1339,7 +1339,7 @@ html:has([data-direction="ember"]) {
   width: 100% !important;
   height: 100% !important;
 }
-/* No WebGL: the portrait. */
+/* No WebGL: a still of the character. */
 .em-avatar[data-fallback] {
-  background: url("/ember/founder-portrait.webp") center / cover;
+  background: url("/founder.webp") center 30% / cover;
 }

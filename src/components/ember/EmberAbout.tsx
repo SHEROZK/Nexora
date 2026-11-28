@@ -109,7 +109,7 @@ function DubaiClock() {
 }
 
 /**
- * About: the founder as a 3D sculpture of blocks, in a frame that turns toward the pointer, with an ID card on it; the story and the facts;
+ * About: the founder as a 3D character built from blocks, in a frame that turns toward the pointer, with an ID card on it; the story and the facts;
  * the numbers counting up from the real project list; the toolbox grouped by layer with real icons and how many
  * projects use each; and the principles over a wide photograph of the studio.
  */
@@ -204,7 +204,7 @@ export function EmberAbout({ name, role, intro, background, facts, principles, u
           <div className="em-ab__visual">
             <div className="em-ab__tilt">
               <div className="em-ab__frame">
-                <EmberAvatar3D label={`${name}, ${role}, as a sculpture of blocks`} />
+                <EmberAvatar3D label={`${name}, ${role}, as a character built from blocks`} />
               </div>
               <div className="em-ab__badge">
                 <p className="em-label">Nexora · ID</p>

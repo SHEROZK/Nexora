@@ -283,7 +283,7 @@ export default function EInvoicingPage() {
             {site.founder.photo ? (
               <Image
                 src={site.founder.photo}
-                alt={`Portrait of ${site.founder.name}`}
+                alt={`${site.founder.name} as a character built from blocks`}
                 width={160}
                 height={160}
                 className="size-28 shrink-0 object-cover md:size-36"

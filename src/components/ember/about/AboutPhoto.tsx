@@ -9,8 +9,8 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /**
- * The founder's block sculpture on a mount with depth: a backing board, the print, and a tag floating in front.
- * The mount swings in and leans back as the page scrolls past; the sculpture itself follows the pointer.
+ * The founder's block character on a mount with depth: a backing board, the print, and a tag floating in front.
+ * The mount swings in and leans back as the page scrolls past; the character itself follows the pointer.
  */
 export function AboutPhoto({ tag }: { tag: string }) {
   const root = useRef<HTMLDivElement>(null);
@@ -40,7 +40,7 @@ export function AboutPhoto({ tag }: { tag: string }) {
         <div className="ab-photo__mount">
           <span className="ab-photo__board" />
           <span className="ab-photo__print">
-            <EmberAvatar3D label="Sheroze Khan, founder and developer of Nexora, as a sculpture of blocks" />
+            <EmberAvatar3D label="Sheroze Khan, founder and developer of Nexora, as a character built from blocks" />
           </span>
           <span className="ab-photo__tag em-label" aria-hidden="true">{tag}</span>
         </div>
