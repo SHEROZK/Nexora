@@ -7,7 +7,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import gsap from "gsap";
 
 /* ---------------------------------------------------------------------------------------------------------------
- * A character head built from scratch out of the same rounded blocks as the Nexora mark. Nothing comes from a
+ * A hacker in a hoodie and glasses, built from scratch out of the same rounded blocks as the Nexora mark. Nothing comes from a
  * photograph: every block is placed by the rules below.
  * ------------------------------------------------------------------------------------------------------------- */
 
@@ -22,9 +22,14 @@ const C = {
   shirt: "#efe9df",
   blood: "#8a2b1d",
   paper2: "#e6dfd2",
+  muted: "#6b655c",
+  hoodie: "#2b2925",
+  hoodieRim: "#3c3933",
+  frame: "#121110",
+  string: "#efe9df",
 };
 
-type Role = "head" | "hair" | "body" | "pupilL" | "pupilR" | "eyeL" | "eyeR" | "browL" | "browR" | "cheek" | "mouth" | "pin";
+type Role = "head" | "hair" | "hood" | "glasses" | "body" | "pupilL" | "pupilR" | "eyeL" | "eyeR" | "browL" | "browR" | "cheek" | "mouth" | "pin";
 
 interface Block {
   role: Role;
@@ -60,17 +65,30 @@ function buildCharacter(): Block[] {
         const key = `${x},${y}`;
         front.set(key, Math.max(front.get(key) ?? -99, z));
         // Hair: the crown, the back and the sides above the ears.
-        const isHair = y >= 3 || (z <= -2 && y >= -2) || (Math.abs(x) >= 5 && y >= 1) || (y >= 2 && z <= 3 && Math.abs(x) >= 3);
+        const isHair = y >= 4 || (z <= -2 && y >= -2) || (Math.abs(x) >= 5 && y >= 1) || (y >= 3 && z <= 3 && Math.abs(x) >= 3);
         add(isHair ? "hair" : "head", x, y, z, isHair ? ((x + y + z) % 3 === 0 ? C.hairHi : C.hair) : z < 2 ? C.skinShade : C.skin);
       }
   const fz = (x: number, y: number) => front.get(`${x},${y}`) ?? 4;
 
-  // The quiff: a swoop of hair that lifts off the forehead and curls to the right.
-  for (let x = -4; x <= 4; x++) {
-    const rise = Math.round(1.6 + Math.cos((x + 1.2) * 0.42) * 1.6);
-    for (let k = 0; k < rise; k++) add("hair", x, 6 + k, 1 + Math.round(x * 0.25) + (k === rise - 1 ? 1 : 0), (x + k) % 2 ? C.hair : C.hairHi);
-  }
-  for (let x = -4; x <= 3; x++) add("hair", x + 0.5, 5, fz(x, 4) + 0.6, C.hair, 0.95);
+  // The hood: a bigger rounded shell round the head, open at the face. Its rim is a shade lighter.
+  const hx = 7.1, hy = 7.3, hz = 6.5, hcy = 0.4, hcz = -0.8;
+  const inHood = (x: number, y: number, z: number) =>
+    Math.abs(x / hx) ** pw + Math.abs((y - hcy) / hy) ** pw + Math.abs((z - hcz) / hz) ** pw <= 1;
+  const opening = (x: number, y: number, z: number) => z > 0.8 && Math.abs(x) <= 5.1 && y <= 5.2;
+  for (let x = -7; x <= 7; x++)
+    for (let y = -6; y <= 8; y++)
+      for (let z = -7; z <= 6; z++) {
+        if (!inHood(x, y, z) || opening(x, y, z)) continue;
+        const outer = !inHood(x + 1, y, z) || !inHood(x - 1, y, z) || !inHood(x, y + 1, z) || !inHood(x, y, z + 1) || !inHood(x, y, z - 1);
+        const rim = opening(x, y, z + 1) || opening(x + Math.sign(x || 1) * -1, y, z) || (y === 5 && z >= 1 && Math.abs(x) <= 5);
+        if (!outer && !rim) continue;
+        if (inside(x, y, z)) continue; // never inside the head
+        add("hood", x, y, z, rim ? C.hoodieRim : C.hoodie);
+      }
+
+  // A fringe that escapes from under the hood.
+  for (let x = -4; x <= 3; x++) add("hair", x + 0.5, 4.2, fz(x, 4) + 0.65, (x & 1) === 0 ? C.hair : C.hairHi, 0.95);
+  for (const [x, y] of [[-3, 3.4], [-2, 3.2], [1, 3.4]] as const) add("hair", x, y, fz(x, 3) + 0.7, C.hair, 0.8);
 
   // Ears.
   for (const sx of [-1, 1]) for (let y = -1; y <= 1; y++) add("head", sx * 6, y, 0, C.skin, 0.95);
@@ -83,9 +101,19 @@ function buildCharacter(): Block[] {
   add("pupilL", -2.5, 0.6, fz(-2, 1) + 0.75, C.ink, 0.62);
   add("pupilR", 2.5, 0.6, fz(2, 1) + 0.75, C.ink, 0.62);
 
+  // Glasses: rectangular frames, a bridge and the arms. The lenses are separate panes, added in WebGL.
+  const gz = Math.max(fz(-2, 1), fz(2, 1)) + 1.15;
+  for (const cx of [-2.5, 2.5]) {
+    for (let x = cx - 1.6; x <= cx + 1.61; x += 0.4)
+      for (const y of [-0.45, 1.65]) add("glasses", x, y, gz, C.frame, 0.44);
+    for (let y = -0.05; y <= 1.3; y += 0.4) for (const x of [cx - 1.6, cx + 1.6]) add("glasses", x, y, gz, C.frame, 0.44);
+  }
+  for (let x = -0.6; x <= 0.61; x += 0.4) add("glasses", x, 1.25, gz, C.frame, 0.4);
+  for (const sx of [-1, 1]) for (let z = gz - 0.4; z >= -0.5; z -= 0.45) add("glasses", sx * 4.35, 1.25, z, C.frame, 0.4);
+
   // Brows.
   for (const [role, x0] of [["browL", -2.5], ["browR", 2.5]] as const)
-    for (const dx of [-0.75, 0, 0.75]) add(role, x0 + dx, 2.2, fz(Math.round(x0), 2) + 0.55, C.ink, 0.55);
+    for (const dx of [-0.75, 0, 0.75]) add(role, x0 + dx, 2.5, fz(Math.round(x0), 2) + 1.2, C.ink, 0.55);
 
   // Nose.
   add("head", 0, -0.6, fz(0, -1) + 0.8, C.skin, 0.9);
@@ -110,28 +138,37 @@ function buildCharacter(): Block[] {
     mouth([x, -3.1 + 0.13 * x * x], [x, -3.1 + 0.1 * x * x], 0, 0.5, C.blood, C.blood);
   }
 
-  // Neck, then the jacket, the shirt collar and a pin on the lapel, in the body's space (the head sits at HEAD_Y).
+  // The hoodie, in the body's space (the head sits at HEAD_Y): where the hood meets the shoulders, then the body.
   for (let y = -4; y <= -1; y++)
-    for (let a = 0; a < 10; a++) {
-      const t = (a / 10) * Math.PI * 2;
-      add("body", Math.round(Math.cos(t) * 1.7), y, Math.round(Math.sin(t) * 1.6), C.skinShade);
+    for (let a = 0; a < 16; a++) {
+      const t = (a / 16) * Math.PI * 2;
+      add("body", Math.round(Math.cos(t) * 3.4), y, Math.round(Math.sin(t) * 2.8) - 0.5, C.hoodie);
     }
   for (let x = -9; x <= 9; x++)
-    for (let y = -11; y <= -4; y++) {
+    for (let y = -12; y <= -4; y++) {
       const top = -4 - (Math.abs(x) / 9) ** 2 * 2.4;
       if (y > top) continue;
       for (let z = -3; z <= 3; z++) {
         const edge = z === 3 || z === -3 || Math.abs(x) === 9 || y >= top - 1;
         if (!edge) continue;
-        const depth = -4 - y;
-        const collar = z === 3 && Math.abs(x) <= 0.9 + depth * 0.22;
-        // An oxblood tie down the middle of the shirt: the one accent, like the steps of the mark.
-        const tie = z === 3 && x === 0 && depth >= 1;
-        add("body", x, y, z, tie ? C.blood : collar ? C.shirt : C.jacket);
+        const pocket = z === 3 && y >= -11 && y <= -10 && Math.abs(x) <= 4;
+        add("body", x, y, z, pocket ? C.hoodieRim : C.hoodie);
       }
     }
-  add("body", 0, -4, 3.6, C.blood, 0.85); // the knot
-  add("pin", -5, -7, 3.75, C.paper2, 0.5);
+  // Drawstrings with their knots.
+  for (const sx of [-1.4, 1.4]) {
+    for (let y = -4.2; y >= -7.6; y -= 0.45) add("body", sx + (y < -6 ? sx * 0.08 : 0), y, 3.65, C.string, 0.38);
+    add("body", sx * 1.06, -8.1, 3.7, C.string, 0.62);
+  }
+  // The Nexora mark, small, on the chest: two stems and three steps.
+  const mx = 4.6, my = -6.2, u = 0.36;
+  for (let k = 0; k < 4; k++) {
+    add("pin", mx - u * 1.5, my - k * u, 3.6, C.string, u);
+    add("pin", mx + u * 1.5, my - k * u, 3.6, C.string, u);
+  }
+  add("pin", mx - u * 0.5, my, 3.6, C.blood, u);
+  add("pin", mx, my - u * 1.5, 3.6, C.paper2, u);
+  add("pin", mx + u * 0.5, my - u * 3, 3.6, C.muted, u);
   return blocks;
 }
 
@@ -185,13 +222,31 @@ function mount(el: HTMLDivElement, reduced: boolean) {
   mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   scene.add(mesh);
 
+  // Lenses: tinted panes in the frames, with a glint that sweeps across now and then; they flash oxblood on hover.
+  const lensMat = new THREE.MeshPhysicalMaterial({ color: "#1a1916", transparent: true, opacity: 0, roughness: 0.08, metalness: 0.1, clearcoat: 1 });
+  const glintMat = new THREE.MeshBasicMaterial({ color: "#fffaf0", transparent: true, opacity: 0 });
+  const lensGeo = new THREE.BoxGeometry(3.1, 2.0, 0.06);
+  const glintGeo = new THREE.BoxGeometry(0.28, 1.9, 0.02);
+  const gzLocal = blocks.find((b) => b.role === "glasses")!.p.z;
+  const lenses = [-2.5, 2.5].map((cx) => {
+    const lens = new THREE.Mesh(lensGeo, lensMat);
+    const glint = new THREE.Mesh(glintGeo, glintMat);
+    lens.matrixAutoUpdate = false;
+    glint.matrixAutoUpdate = false;
+    scene.add(lens, glint);
+    return { lens, glint, cx };
+  });
+  const BLOOD_C = new THREE.Color(C.blood);
+  const INK_C = new THREE.Color("#1a1916");
+  const local = new THREE.Matrix4();
+
   const hash = (i: number) => {
     const s = Math.sin(i * 91.7 + 13.1) * 43758.5453;
     return s - Math.floor(s);
   };
   const start = blocks.map((_, i) => new THREE.Vector3((hash(i) - 0.5) * 70, 30 + hash(i + 3) * 40, (hash(i + 7) - 0.5) * 60));
   // Body first, then the face, the hair last: it builds itself from the shoulders up.
-  const delay = blocks.map((b, i) => (b.role === "body" || b.role === "pin" ? 0 : b.role === "hair" ? 0.9 : 0.45) + hash(i + 11) * 0.6);
+  const delay = blocks.map((b, i) => (b.role === "body" || b.role === "pin" ? 0 : b.role === "hood" ? 0.3 : b.role === "glasses" ? 1.1 : b.role === "hair" ? 0.9 : 0.55) + hash(i + 11) * 0.6);
   blocks.forEach((b, i) => mesh.setColorAt(i, b.color));
 
   const resize = () => {
@@ -199,10 +254,10 @@ function mount(el: HTMLDivElement, reduced: boolean) {
     const h = el.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    const fitH = 26 / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    const fitH = 28 / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const fitW = 24 / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / camera.aspect;
     camera.position.set(0, 3, Math.max(fitH, fitW) + 4);
-    camera.lookAt(0, 1.6, 0);
+    camera.lookAt(0, 1.2, 0);
     camera.updateProjectionMatrix();
   };
   resize();
@@ -360,6 +415,9 @@ function mount(el: HTMLDivElement, reduced: boolean) {
           size = b.s + (b.sq! - b.s) * s.grin;
           col.copy(b.color).lerp(b.cq!, s.grin);
           break;
+        case "hood":
+          x -= s.yawV * 2.2 * Math.max(0, -z) * 0.2;
+          break;
         case "hair": {
           // Hair lags behind the turn of the head and pops on a click.
           const lift = Math.max(0, y - 2);
@@ -389,6 +447,21 @@ function mount(el: HTMLDivElement, reduced: boolean) {
     }
     mesh.instanceMatrix.needsUpdate = true;
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+
+    // Lenses: in once the face has assembled; a glint every few seconds; oxblood while grinning.
+    const lensIn = reduced ? 1 : Math.min(1, Math.max(0, (since - 1.6) / 0.6));
+    lensMat.opacity = lensIn * (0.3 + s.grin * 0.18);
+    lensMat.color.copy(INK_C).lerp(BLOOD_C, s.grin * 0.85);
+    const cycle = reduced ? 1 : (t % 4.2) / 4.2;
+    const sweep = cycle < 0.22 ? cycle / 0.22 : -1;
+    glintMat.opacity = sweep >= 0 ? lensIn * 0.55 * Math.sin(sweep * Math.PI) : 0;
+    for (const { lens, glint, cx } of lenses) {
+      local.makeTranslation(cx, 0.6, gzLocal + 0.05);
+      lens.matrix.multiplyMatrices(head, local);
+      local.makeTranslation(cx - 1.4 + Math.max(0, sweep) * 2.8, 0.6, gzLocal + 0.1);
+      local.multiply(new THREE.Matrix4().makeRotationZ(-0.35));
+      glint.matrix.multiplyMatrices(head, local);
+    }
     renderer.render(scene, camera);
   };
 
@@ -425,6 +498,10 @@ function mount(el: HTMLDivElement, reduced: boolean) {
     gsap.killTweensOf(s);
     geo.dispose();
     mat.dispose();
+    lensGeo.dispose();
+    glintGeo.dispose();
+    lensMat.dispose();
+    glintMat.dispose();
     mesh.dispose();
     env.dispose();
     pmrem.dispose();

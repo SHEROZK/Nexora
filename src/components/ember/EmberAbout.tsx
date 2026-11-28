@@ -204,7 +204,7 @@ export function EmberAbout({ name, role, intro, background, facts, principles, u
           <div className="em-ab__visual">
             <div className="em-ab__tilt">
               <div className="em-ab__frame">
-                <EmberAvatar3D label={`${name}, ${role}, as a character built from blocks`} />
+                <EmberAvatar3D label={`${name}, ${role}, as a hacker built from blocks`} />
               </div>
               <div className="em-ab__badge">
                 <p className="em-label">Nexora · ID</p>

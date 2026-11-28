@@ -40,7 +40,7 @@ export function AboutPhoto({ tag }: { tag: string }) {
         <div className="ab-photo__mount">
           <span className="ab-photo__board" />
           <span className="ab-photo__print">
-            <EmberAvatar3D label="Sheroze Khan, founder and developer of Nexora, as a character built from blocks" />
+            <EmberAvatar3D label="Sheroze Khan, founder and developer of Nexora, as a hacker built from blocks" />
           </span>
           <span className="ab-photo__tag em-label" aria-hidden="true">{tag}</span>
         </div>
