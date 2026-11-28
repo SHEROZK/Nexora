@@ -1,7 +1,27 @@
 "use client";
 
 import { useCallback, useEffect, useId, useState } from "react";
-import { ArrowDown, ArrowUp, ArrowUpRight, Check, Eye, EyeOff, LoaderCircle, LogOut, Pencil, Plus, RotateCcw, Trash2, Upload } from "lucide-react";
+import Link from "next/link";
+import {
+  ArrowDown,
+  ArrowUp,
+  ArrowUpRight,
+  AtSign,
+  Check,
+  Eye,
+  EyeOff,
+  LayoutGrid,
+  LoaderCircle,
+  LogOut,
+  Pencil,
+  Plus,
+  RotateCcw,
+  Trash2,
+  Type,
+  Upload,
+  Wind,
+  X,
+} from "lucide-react";
 import {
   HERO_MODES,
   MASKS,
@@ -24,8 +44,8 @@ import {
 } from "@/content/store";
 import { cn } from "@/lib/cn";
 import { videoEmbed } from "@/lib/video";
-import { SocialLinks } from "@/components/ui/SocialLinks";
-import { ProjectPreview } from "./ProjectPreview";
+import { Logo } from "@/components/brand/Logo";
+import { GROUP_LABELS, ProjectPreview, STATUS_LABELS, TONES, mainPicture } from "./ProjectPreview";
 
 type Tab = "projects" | "text" | "social" | "motion";
 type Gate = "loading" | "signed-out" | "no-password" | "error" | "ready";
@@ -85,40 +105,87 @@ const blank: StoredProject = {
   video: null,
 };
 
-const SURFACES: { id: StoredProject["surface"]; label: string }[] = [
-  { id: "paper", label: "Paper" },
-  { id: "ink", label: "Charcoal" },
-  { id: "cobalt", label: "Navy" },
-  { id: "yellow", label: "Sand" },
-  { id: "red", label: "Clay" },
+const SECTIONS: { id: Tab; label: string; icon: typeof Type; lead: string }[] = [
+  {
+    id: "projects",
+    label: "Projects",
+    icon: LayoutGrid,
+    lead: "Choose a project to see its card, edit it or take it off the site. Add your own alongside the original case studies.",
+  },
+  { id: "text", label: "Hero and about", icon: Type, lead: "The two big words on the home page, the line under them, and the paragraphs about you." },
+  { id: "social", label: "Contact and social", icon: AtSign, lead: "The email and WhatsApp number every contact button uses, and the profiles linked at the foot of every page." },
+  { id: "motion", label: "Motion", icon: Wind, lead: "How the site moves. Visitors who ask their device for reduced motion always get a still site, whatever is chosen here." },
 ];
+const GROUP_ORDER: StoredProject["group"][] = ["product", "ai", "website", "marketing"];
 
-const field = "mt-2 w-full border-2 border-fg bg-transparent px-3.5 text-[1rem] outline-none focus:border-accent";
-const rowButton = "flex min-h-11 items-center gap-2 border-2 border-fg px-4 text-[0.9375rem] font-semibold transition-colors hover:bg-fg hover:text-surface";
-
-function Field({ label, hint, children }: { label: string; hint?: string; children: (id: string) => React.ReactNode }) {
+function Field({ label, hint, error, className, children }: { label: string; hint?: string; error?: string | null; className?: string; children: (id: string) => React.ReactNode }) {
   const id = useId();
   return (
-    <div>
-      <label htmlFor={id} className="text-[0.9375rem] font-semibold">
+    <div className={className}>
+      <label htmlFor={id} className="ad-label">
         {label}
       </label>
       {children(id)}
-      {hint ? <p className="mt-2 text-[0.8125rem] leading-relaxed text-fg-3">{hint}</p> : null}
+      {error ? <p className="ad-error">{error}</p> : hint ? <p className="ad-hint">{hint}</p> : null}
     </div>
   );
 }
 
-function Toggle({ checked, onChange, label, hint }: { checked: boolean; onChange: (value: boolean) => void; label: string; hint?: string }) {
+function Switch({ checked, onChange, label, hint }: { checked: boolean; onChange: (value: boolean) => void; label: string; hint?: string }) {
   const id = useId();
   return (
-    <div className="flex items-start gap-3.5 border-b border-line py-5">
-      <input id={id} type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} className="mt-1 size-5 shrink-0 accent-[var(--accent)]" />
-      <label htmlFor={id}>
+    <div className="ad-switch">
+      <label htmlFor={id} className="ad-switch__text">
         <span className="block font-semibold">{label}</span>
-        {hint ? <span className="mt-1 block text-[0.875rem] leading-relaxed text-fg-2">{hint}</span> : null}
+        {hint ? <span className="ad-hint block">{hint}</span> : null}
       </label>
+      <input id={id} type="checkbox" role="switch" checked={checked} onChange={(event) => onChange(event.target.checked)} />
     </div>
+  );
+}
+
+function Panel({ title, lead, children, className }: { title: string; lead?: React.ReactNode; children: React.ReactNode; className?: string }) {
+  const id = useId();
+  return (
+    <section aria-labelledby={id} className={cn("ad-panel", className)}>
+      <h3 id={id} className="ad-panel__title">
+        {title}
+      </h3>
+      {lead ? <p className="ad-panel__lead">{lead}</p> : null}
+      {children}
+    </section>
+  );
+}
+
+/** The bar across the top: the logo, the panel's name and, once signed in, the save state and Save. */
+function Bar({ children }: { children?: React.ReactNode }) {
+  return (
+    <header className="ad-bar">
+      <Link href="/" className="em-nav__logo" aria-label="The site's home page">
+        <Logo />
+      </Link>
+      <span className="ad-bar__name">Site panel</span>
+      {children ? <div className="ad-bar__end">{children}</div> : null}
+    </header>
+  );
+}
+
+/** The screens before the panel: a single card in the middle of the page. */
+function GateCard({ title, aside, wide, children }: { title: string; aside: string; wide?: boolean; children: React.ReactNode }) {
+  return (
+    <>
+      <Bar />
+      <main id="main" tabIndex={-1} className="ad-gate outline-none">
+        <div className={cn("ad-gate__card", wide && "ad-gate__card--wide")}>
+          <div className="ad-gate__bar">
+            <span className="em-label">Site panel</span>
+            <span className="em-label">{aside}</span>
+          </div>
+          <h1 className="ad-title">{title}</h1>
+          {children}
+        </div>
+      </main>
+    </>
   );
 }
 
@@ -145,51 +212,62 @@ function SignIn({ onDone }: { onDone: () => void }) {
   };
 
   return (
-    <div className="shell flex min-h-[80svh] flex-col justify-center py-[calc(var(--spacing-header)+3rem)]">
-      <form onSubmit={submit} className="w-full max-w-md">
-        <h1 className="t-display">Site panel</h1>
-        <p className="mt-4 leading-relaxed text-fg-2">Enter the panel password to manage projects, text and motion.</p>
-        <div className="mt-8">
-          <Field label="Password">
-            {(id) => (
-              <input id={id} type="password" autoComplete="current-password" autoFocus required value={password} onChange={(e) => setPassword(e.target.value)} aria-invalid={Boolean(error)} className={cn(field, "h-12")} />
-            )}
-          </Field>
-        </div>
-        <p role="alert" className="mt-3 min-h-6 font-semibold text-refuse">
-          {error}
-        </p>
-        <button type="submit" disabled={busy || !password} className="btn btn-primary mt-3">
-          {busy ? <LoaderCircle className="animate-spin" aria-hidden="true" /> : null}
+    <GateCard title="Sign in" aside="Password protected">
+      <p className="ad-lead">Enter the panel password to manage projects, text and motion.</p>
+      <form onSubmit={submit} className="mt-7">
+        <Field label="Password" error={error}>
+          {(id) => (
+            <input id={id} type="password" autoComplete="current-password" autoFocus required value={password} onChange={(e) => setPassword(e.target.value)} aria-invalid={Boolean(error)} className="ad-input" />
+          )}
+        </Field>
+        <button type="submit" disabled={busy || !password} className="em-btn em-btn--hot mt-6 w-full justify-center">
+          {busy ? <LoaderCircle className="ad-spin" aria-hidden="true" /> : null}
           Sign in
         </button>
       </form>
-    </div>
+    </GateCard>
   );
-}
-
-/** The picture a project leads with: the one picked as main, or else its first. */
-function mainPicture(written: StoredImage[], project: StoredProject) {
-  const all = [...written, ...project.images];
-  return all.find((image) => image.src === project.cover) ?? all[0] ?? null;
 }
 
 function MainButton({ main, label, onClick }: { main: boolean; label: string; onClick: () => void }) {
   return main ? (
-    <span className={cn(rowButton, "pointer-events-none bg-fg text-surface")}>
-      <Check className="size-4" aria-hidden="true" />
+    <span className="ad-btn ad-btn--on">
+      <Check aria-hidden="true" />
       Main picture
     </span>
   ) : (
-    <button type="button" onClick={onClick} className={rowButton} aria-label={`Make ${label} the main picture`}>
+    <button type="button" onClick={onClick} className="ad-btn" aria-label={`Make ${label} the main picture`}>
       Make main
     </button>
   );
 }
 
+/** A file picker drawn as a button. */
+function UploadButton({ busy, disabled, accept, children, onFile }: { busy: boolean; disabled: boolean; accept: string; children: React.ReactNode; onFile: (file: File) => void }) {
+  return (
+    <label className="ad-btn ad-upload" data-busy={disabled || undefined}>
+      {busy ? <LoaderCircle className="ad-spin" aria-hidden="true" /> : <Upload aria-hidden="true" />}
+      {children}
+      <input
+        type="file"
+        accept={accept}
+        className="sr-only"
+        disabled={disabled}
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          e.target.value = "";
+          if (file) onFile(file);
+        }}
+      />
+    </label>
+  );
+}
+
 /** The project form, used for a new project, one you added, and edits to the originals. */
-function ProjectForm({ draft, written, taken, onChange, onCommit, onCancel, onReset }: {
+function ProjectForm({ draft, index, written, taken, onChange, onCommit, onCancel, onReset }: {
   draft: Draft;
+  /** Its place in the list, so the preview deals the same type plate the work page would. */
+  index: number;
   /** The screenshots written into an original case study. They come before the photos added here. */
   written: StoredImage[];
   taken: (slug: string) => boolean;
@@ -209,7 +287,7 @@ function ProjectForm({ draft, written, taken, onChange, onCommit, onCancel, onRe
     if (!title) return setError("Give the project a name.");
     if (!address) return setError("The name needs at least one letter or number.");
     if (draft.mode === "new" && taken(address)) return setError(`A project with the address /work/${address} already exists. Use a different name.`);
-    if (!p.summary.trim()) return setError("Add a one-sentence summary. It is shown on the home page and in the work list.");
+    if (!p.summary.trim()) return setError("Add a one-sentence summary. It is shown on the project's card and in the orbit on the home page.");
     const links = p.links.map((link) => ({ label: link.label.trim(), href: link.href.trim() })).filter((link) => link.label || link.href);
     if (links.some((link) => !/^https:\/\/\S+$/.test(link.href))) return setError("Every live link needs an address that starts with https://");
     if (p.video && !videoEmbed(p.video.src)) return setError("The video has to be a YouTube, Vimeo or Loom link, an https link to an MP4 or WebM file, or an uploaded file.");
@@ -290,331 +368,298 @@ function ProjectForm({ draft, written, taken, onChange, onCommit, onCancel, onRe
   };
   const main = mainPicture(written, p)?.src;
   const setLink = (index: number, patch: Partial<StoredLink>) => set({ links: p.links.map((link, i) => (i === index ? { ...link, ...patch } : link)) });
+  const badVideo = Boolean(p.video?.src && !videoEmbed(p.video.src));
 
   return (
-    <section aria-labelledby="form-heading">
-      <h2 id="form-heading" className="t-title">
-        {draft.mode === "new" ? "New project" : `Edit ${p.title || "project"}`}
-      </h2>
-      {draft.mode === "builtIn" ? (
-        <p className="mt-3 leading-relaxed text-fg-2">
-          This is one of the original case studies. What you change here replaces its name, summary, status and the other
-          details below. Its long written sections stay as they are.
-        </p>
-      ) : null}
-
-      <div className="mt-7 grid gap-x-6 gap-y-7 sm:grid-cols-2">
-        <div className="sm:col-span-2">
-          <Field label="Name" hint={address ? `Address: /work/${address}` : undefined}>
-            {(id) => <input id={id} value={p.title} maxLength={60} onChange={(e) => set({ title: e.target.value })} className={cn(field, "h-12")} />}
-          </Field>
-        </div>
-        <div className="sm:col-span-2">
-          <Field label="What kind of thing it is" hint="For example: Booking system for a dental clinic">
-            {(id) => <input id={id} value={p.category} maxLength={90} onChange={(e) => set({ category: e.target.value })} className={cn(field, "h-12")} />}
-          </Field>
-        </div>
-        <div className="sm:col-span-2">
-          <Field label="One-sentence summary">
-            {(id) => <textarea id={id} rows={3} value={p.summary} maxLength={260} onChange={(e) => set({ summary: e.target.value })} className={cn(field, "py-3 leading-relaxed")} />}
-          </Field>
-        </div>
-        <Field label="Status">
-          {(id) => (
-            <select id={id} value={p.statusKind} onChange={(e) => set({ statusKind: e.target.value as StoredProject["statusKind"], statusLabel: "" })} className={cn(field, "h-12 bg-surface")}>
-              <option value="live">Live</option>
-              <option value="development">In development</option>
-              <option value="experiment">Experiment</option>
-            </select>
-          )}
-        </Field>
-        <Field label="Status wording (optional)" hint="Replaces the default, for example: Live, access-gated">
-          {(id) => <input id={id} value={p.statusLabel} maxLength={40} onChange={(e) => set({ statusLabel: e.target.value })} className={cn(field, "h-12")} />}
-        </Field>
-        <Field label="Your role" hint="For example: Sole developer">
-          {(id) => <input id={id} value={p.roleTitle} maxLength={60} onChange={(e) => set({ roleTitle: e.target.value })} className={cn(field, "h-12")} />}
-        </Field>
-        <Field label="Year">
-          {(id) => <input id={id} value={p.year} maxLength={20} onChange={(e) => set({ year: e.target.value })} className={cn(field, "h-12")} />}
-        </Field>
-        <div className="sm:col-span-2">
-          <Field label="Group in the work list">
-            {(id) => (
-              <select id={id} value={p.group} onChange={(e) => set({ group: e.target.value as StoredProject["group"] })} className={cn(field, "h-12 bg-surface")}>
-                <option value="product">Products</option>
-                <option value="ai">AI and generative</option>
-                <option value="website">Client websites</option>
-                <option value="marketing">Marketing and content</option>
-              </select>
-            )}
-          </Field>
-        </div>
-        <div className="sm:col-span-2">
-          <Field label="Built with" hint="Separate with commas: React, Node.js, PostgreSQL">
-            {(id) => <input id={id} value={p.stack.join(", ")} onChange={(e) => set({ stack: e.target.value.split(",").map((item) => item.trimStart()) })} className={cn(field, "h-12")} />}
-          </Field>
-        </div>
-        <div className="sm:col-span-2">
-          <Field label="What it is" hint="A blank line starts a new paragraph. Say only what is true of it today.">
-            {(id) => <textarea id={id} rows={6} value={p.overview.join("\n\n")} onChange={(e) => set({ overview: e.target.value.split(/\n\s*\n/) })} className={cn(field, "py-3 leading-relaxed")} />}
-          </Field>
-        </div>
-        <div className="sm:col-span-2">
-          <Field label="What you did" hint="One line each.">
-            {(id) => <textarea id={id} rows={5} value={p.points.join("\n")} onChange={(e) => set({ points: e.target.value.split("\n") })} className={cn(field, "py-3 leading-relaxed")} />}
-          </Field>
-        </div>
-        <fieldset className="sm:col-span-2">
-          <legend className="text-[0.9375rem] font-semibold">Live links (optional)</legend>
-          <p className="mt-1 text-[0.8125rem] leading-relaxed text-fg-3">
-            Up to {MAX_LINKS}: the live site, an app store page, a demo. Each must start with https://. Leave the label empty to show the
-            site&rsquo;s address.
+    <div className="ad-split">
+      <section aria-labelledby="form-heading" className="min-w-0">
+        <h2 id="form-heading" className="ad-panel__title !text-[1.875rem]">
+          {draft.mode === "new" ? "New project" : `Edit ${p.title || "project"}`}
+        </h2>
+        {draft.mode === "builtIn" ? (
+          <p className="ad-lead !mt-3">
+            One of the original case studies. What you change here replaces its name, summary, status and the other details below.
+            Its long written sections stay as they are.
           </p>
-          <ul className="mt-3 space-y-3">
-            {p.links.map((link, i) => (
-              <li key={i} className="grid gap-3 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)_auto] sm:items-end">
-                <Field label={`Label ${i + 1}`}>
-                  {(id) => <input id={id} value={link.label} maxLength={60} placeholder="Live site" onChange={(e) => setLink(i, { label: e.target.value })} className={cn(field, "h-12")} />}
-                </Field>
-                <Field label={`Address ${i + 1}`}>
-                  {(id) => <input id={id} type="url" value={link.href} maxLength={300} placeholder="https://" onChange={(e) => setLink(i, { href: e.target.value })} className={cn(field, "h-12")} />}
-                </Field>
-                <button type="button" onClick={() => set({ links: p.links.filter((_, j) => j !== i) })} className={cn(rowButton, "h-12 justify-center")} aria-label={`Remove link ${i + 1}`}>
-                  <Trash2 className="size-4" aria-hidden="true" />
-                </button>
-              </li>
-            ))}
-          </ul>
-          {p.links.length < MAX_LINKS ? (
-            <button type="button" onClick={() => set({ links: [...p.links, { label: "", href: "" }] })} className={cn(rowButton, "mt-3")}>
-              <Plus className="size-4" aria-hidden="true" />
-              Add a link
-            </button>
-          ) : null}
-        </fieldset>
+        ) : null}
 
-        <fieldset className="sm:col-span-2">
-          <legend className="text-[0.9375rem] font-semibold">Colour of its page</legend>
-          <div className="mt-3 flex flex-wrap gap-2.5">
-            {SURFACES.map((surface) => (
-              <label key={surface.id} data-surface={surface.id} className={cn("flex min-h-11 cursor-pointer items-center border-2 px-4 font-semibold", p.surface === surface.id ? "border-ink outline outline-2 outline-offset-2 outline-ink" : "border-ink/40")}>
-                <input type="radio" name="surface" value={surface.id} checked={p.surface === surface.id} onChange={() => set({ surface: surface.id })} className="sr-only" />
-                {surface.label}
-              </label>
-            ))}
-          </div>
-        </fieldset>
+        <div className="ad-stack mt-6">
+          <Panel title="The basics" lead="What its card on the work page and the orbit on the home page show.">
+            <div className="ad-fields">
+              <Field className="ad-wide" label="Name" hint={address ? `Address: /work/${address}` : undefined}>
+                {(id) => <input id={id} value={p.title} maxLength={60} onChange={(e) => set({ title: e.target.value })} className="ad-input" />}
+              </Field>
+              <Field className="ad-wide" label="What kind of thing it is" hint="For example: Booking system for a dental clinic">
+                {(id) => <input id={id} value={p.category} maxLength={90} onChange={(e) => set({ category: e.target.value })} className="ad-input" />}
+              </Field>
+              <Field className="ad-wide" label="One-sentence summary">
+                {(id) => <textarea id={id} rows={3} value={p.summary} maxLength={260} onChange={(e) => set({ summary: e.target.value })} className="ad-input" />}
+              </Field>
+              <Field label="Status">
+                {(id) => (
+                  <select id={id} value={p.statusKind} onChange={(e) => set({ statusKind: e.target.value as StoredProject["statusKind"], statusLabel: "" })} className="ad-input">
+                    <option value="live">Live</option>
+                    <option value="development">In development</option>
+                    <option value="experiment">Experiment</option>
+                  </select>
+                )}
+              </Field>
+              <Field label="Status wording (optional)" hint="Replaces the default, for example: Live, access-gated">
+                {(id) => <input id={id} value={p.statusLabel} maxLength={40} onChange={(e) => set({ statusLabel: e.target.value })} className="ad-input" />}
+              </Field>
+              <Field label="Your role" hint="For example: Sole developer">
+                {(id) => <input id={id} value={p.roleTitle} maxLength={60} onChange={(e) => set({ roleTitle: e.target.value })} className="ad-input" />}
+              </Field>
+              <Field label="Year">
+                {(id) => <input id={id} value={p.year} maxLength={20} onChange={(e) => set({ year: e.target.value })} className="ad-input" />}
+              </Field>
+              <Field label="Listed under" hint="The filter it sits in on the work page.">
+                {(id) => (
+                  <select id={id} value={p.group} onChange={(e) => set({ group: e.target.value as StoredProject["group"] })} className="ad-input">
+                    {GROUP_ORDER.map((group) => (
+                      <option key={group} value={group}>
+                        {GROUP_LABELS[group]}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </Field>
+              <Field label="Built with" hint="Separate with commas: React, Node.js, PostgreSQL">
+                {(id) => <input id={id} value={p.stack.join(", ")} onChange={(e) => set({ stack: e.target.value.split(",").map((item) => item.trimStart()) })} className="ad-input" />}
+              </Field>
+            </div>
+          </Panel>
 
-        <fieldset className="sm:col-span-2">
-          <legend className="text-[0.9375rem] font-semibold">Photos (optional)</legend>
-          <p className="mt-1 text-[0.8125rem] leading-relaxed text-fg-3">
-            Up to {MAX_IMAGES}. PNG, JPG or WebP, up to 6 MB each.{" "}
-            The main picture is the one shown on the home page, in the work list and first on its page.{" "}
-            {written.length > 0
-              ? "Added photos come after the screenshots already written into this case study."
-              : "Without any, the project gets a diagram or title plate."}
-          </p>
-          {written.length > 0 ? (
-            <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Screenshots written into this case study">
-              {written.map((image) => (
-                <li key={image.src} className="grid content-start gap-2 border-2 border-fg p-2">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- a panel preview of a local file */}
-                  <img src={image.src} alt="" className="aspect-[4/3] w-full border border-line bg-paper object-cover object-top" />
-                  <MainButton main={main === image.src} label={image.alt} onClick={() => set({ cover: image.src })} />
-                </li>
-              ))}
-            </ul>
-          ) : null}
-          <ol className="mt-3 space-y-5">
-            {p.images.map((image, i) => (
-              <li key={image.src} className="grid gap-4 border-2 border-fg p-4 sm:grid-cols-[8rem_minmax(0,1fr)]">
-                {/* eslint-disable-next-line @next/next/no-img-element -- a panel preview of a local file */}
-                <img src={image.src} alt="" className="aspect-[4/3] w-full border border-line bg-paper object-cover object-top" />
-                <div className="grid gap-4">
-                  <Field label={`Describe photo ${i + 1}`} hint="Read aloud by screen readers.">
-                    {(id) => <input id={id} value={image.alt} maxLength={200} onChange={(e) => setImage(i, { alt: e.target.value })} className={cn(field, "h-12")} />}
-                  </Field>
-                  <Field label="Caption" hint="What it shows and when it was taken.">
-                    {(id) => <input id={id} value={image.caption} maxLength={240} onChange={(e) => setImage(i, { caption: e.target.value })} className={cn(field, "h-12")} />}
-                  </Field>
-                  <div className="flex flex-wrap gap-2">
-                    <MainButton main={main === image.src} label={`photo ${i + 1}`} onClick={() => set({ cover: image.src })} />
-                    {i > 0 ? (
-                      <button type="button" onClick={() => moveImage(i, -1)} className={rowButton} aria-label={`Move photo ${i + 1} up`}>
-                        <ArrowUp className="size-4" aria-hidden="true" />
-                        Earlier
-                      </button>
-                    ) : null}
-                    {i < p.images.length - 1 ? (
-                      <button type="button" onClick={() => moveImage(i, 1)} className={rowButton} aria-label={`Move photo ${i + 1} down`}>
-                        <ArrowDown className="size-4" aria-hidden="true" />
-                        Later
-                      </button>
-                    ) : null}
-                    <button type="button" onClick={() => set({ images: p.images.filter((_, j) => j !== i) })} className={cn(rowButton, "text-refuse")}>
-                      <Trash2 className="size-4" aria-hidden="true" />
-                      Remove
+          <Panel title="Its page" lead="The written sections of its case study.">
+            <div className="ad-fields">
+              <Field className="ad-wide" label="What it is" hint="A blank line starts a new paragraph. Say only what is true of it today.">
+                {(id) => <textarea id={id} rows={6} value={p.overview.join("\n\n")} onChange={(e) => set({ overview: e.target.value.split(/\n\s*\n/) })} className="ad-input" />}
+              </Field>
+              <Field className="ad-wide" label="What you did" hint="One line each.">
+                {(id) => <textarea id={id} rows={5} value={p.points.join("\n")} onChange={(e) => set({ points: e.target.value.split("\n") })} className="ad-input" />}
+              </Field>
+            </div>
+          </Panel>
+
+          <Panel
+            title="Live links"
+            lead={
+              <>
+                Optional. Up to {MAX_LINKS}: the live site, an app store page, a demo. Each must start with https://. Leave the label empty to show
+                the site&rsquo;s address.
+              </>
+            }
+          >
+            {p.links.length > 0 ? (
+              <ul className="mt-5 grid gap-4">
+                {p.links.map((link, i) => (
+                  <li key={i} className="ad-link">
+                    <Field label={`Label ${i + 1}`}>
+                      {(id) => <input id={id} value={link.label} maxLength={60} placeholder="Live site" onChange={(e) => setLink(i, { label: e.target.value })} className="ad-input" />}
+                    </Field>
+                    <Field label={`Address ${i + 1}`}>
+                      {(id) => <input id={id} type="url" value={link.href} maxLength={300} placeholder="https://" onChange={(e) => setLink(i, { href: e.target.value })} className="ad-input" />}
+                    </Field>
+                    <button type="button" onClick={() => set({ links: p.links.filter((_, j) => j !== i) })} className="ad-btn ad-btn--danger ad-btn--icon" aria-label={`Remove link ${i + 1}`}>
+                      <Trash2 aria-hidden="true" />
                     </button>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {p.links.length < MAX_LINKS ? (
+              <button type="button" onClick={() => set({ links: [...p.links, { label: "", href: "" }] })} className="ad-btn mt-5">
+                <Plus aria-hidden="true" />
+                Add a link
+              </button>
+            ) : null}
+          </Panel>
+
+          <Panel
+            title="Pictures"
+            lead={
+              <>
+                Optional. Up to {MAX_IMAGES} photos, PNG, JPG or WebP, up to 6 MB each. The main picture leads its card on the work page, its
+                place in the home page orbit and its own page.{" "}
+                {written.length > 0 ? "Added photos come after the screenshots already written into this case study." : "Without one, the card shows a type plate."}
+              </>
+            }
+          >
+            {written.length > 0 ? (
+              <ul className="ad-shots" aria-label="Screenshots written into this case study">
+                {written.map((image) => (
+                  <li key={image.src} className="ad-shot">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- a panel preview of a local file */}
+                    <img src={image.src} alt="" />
+                    <MainButton main={main === image.src} label={image.alt} onClick={() => set({ cover: image.src })} />
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {p.images.length > 0 ? (
+              <ol className="mt-4 grid gap-3">
+                {p.images.map((image, i) => (
+                  <li key={image.src} className="ad-photo">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- a panel preview of a local file */}
+                    <img src={image.src} alt="" />
+                    <div className="grid gap-4">
+                      <Field label={`Describe photo ${i + 1}`} hint="Read aloud by screen readers.">
+                        {(id) => <input id={id} value={image.alt} maxLength={200} onChange={(e) => setImage(i, { alt: e.target.value })} className="ad-input" />}
+                      </Field>
+                      <Field label="Caption" hint="What it shows and when it was taken.">
+                        {(id) => <input id={id} value={image.caption} maxLength={240} onChange={(e) => setImage(i, { caption: e.target.value })} className="ad-input" />}
+                      </Field>
+                      <div className="ad-actions">
+                        <MainButton main={main === image.src} label={`photo ${i + 1}`} onClick={() => set({ cover: image.src })} />
+                        {i > 0 ? (
+                          <button type="button" onClick={() => moveImage(i, -1)} className="ad-btn" aria-label={`Move photo ${i + 1} up`}>
+                            <ArrowUp aria-hidden="true" />
+                            Earlier
+                          </button>
+                        ) : null}
+                        {i < p.images.length - 1 ? (
+                          <button type="button" onClick={() => moveImage(i, 1)} className="ad-btn" aria-label={`Move photo ${i + 1} down`}>
+                            <ArrowDown aria-hidden="true" />
+                            Later
+                          </button>
+                        ) : null}
+                        <button type="button" onClick={() => set({ images: p.images.filter((_, j) => j !== i) })} className="ad-btn ad-btn--danger">
+                          <Trash2 aria-hidden="true" />
+                          Remove
+                        </button>
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            ) : null}
+            {p.images.length < MAX_IMAGES ? (
+              <div className="mt-5">
+                <UploadButton busy={uploading === "image"} disabled={Boolean(uploading)} accept="image/png,image/jpeg,image/webp" onFile={(file) => uploadImage(file)}>
+                  Add a photo ({p.images.length} of {MAX_IMAGES})
+                </UploadButton>
+              </div>
+            ) : null}
+
+            <div className="mt-7 border-t border-[var(--em-line)] pt-6">
+              <p className="ad-label">Phone screenshot (optional)</p>
+              <p className="ad-hint">
+                Portrait. It joins the ring of real screens on the home page. It does not use a photo slot and is not shown on the
+                project&rsquo;s own page.
+              </p>
+              {p.mobile ? (
+                <div className="ad-photo ad-photo--phone mt-4">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- a panel preview of a local file */}
+                  <img src={p.mobile.src} alt="" />
+                  <div className="grid content-start gap-4">
+                    <Field label="Describe the phone screenshot" hint="Read aloud by screen readers.">
+                      {(id) => (
+                        <input id={id} value={p.mobile?.alt ?? ""} maxLength={200} onChange={(e) => p.mobile && set({ mobile: { ...p.mobile, alt: e.target.value } })} className="ad-input" />
+                      )}
+                    </Field>
+                    <div className="ad-actions">
+                      <button type="button" onClick={() => set({ mobile: null })} className="ad-btn ad-btn--danger">
+                        <Trash2 aria-hidden="true" />
+                        Remove
+                      </button>
+                    </div>
                   </div>
                 </div>
-              </li>
-            ))}
-          </ol>
-          {p.images.length < MAX_IMAGES ? (
-            <label className={cn("btn btn-ghost mt-4 cursor-pointer", uploading && "pointer-events-none opacity-60")}>
-              {uploading === "image" ? <LoaderCircle className="animate-spin" aria-hidden="true" /> : <Upload aria-hidden="true" />}
-              Add a photo ({p.images.length} of {MAX_IMAGES})
-              <input
-                type="file"
-                accept="image/png,image/jpeg,image/webp"
-                className="sr-only"
-                onChange={(e) => {
-                  const file = e.target.files?.[0];
-                  e.target.value = "";
-                  if (file) uploadImage(file);
-                }}
-              />
-            </label>
-          ) : null}
-        </fieldset>
-
-        <fieldset className="sm:col-span-2">
-          <legend className="text-[0.9375rem] font-semibold">Mobile view photo (optional)</legend>
-          <p className="mt-1 text-[0.8125rem] leading-relaxed text-fg-3">
-            A screenshot of it on a phone, portrait. Shown only on the home page, standing in front of the main picture. It does not use a
-            photo slot and is not shown on the project&rsquo;s own page.
-          </p>
-          {p.mobile ? (
-            <div className="mt-3 grid gap-4 border-2 border-fg p-4 sm:grid-cols-[6rem_minmax(0,1fr)]">
-              {/* eslint-disable-next-line @next/next/no-img-element -- a panel preview of a local file */}
-              <img src={p.mobile.src} alt="" className="w-full border border-line bg-paper object-cover object-top" />
-              <div className="grid content-start gap-4">
-                <Field label="Describe the mobile photo" hint="Read aloud by screen readers.">
-                  {(id) => (
-                    <input
-                      id={id}
-                      value={p.mobile?.alt ?? ""}
-                      maxLength={200}
-                      onChange={(e) => p.mobile && set({ mobile: { ...p.mobile, alt: e.target.value } })}
-                      className={cn(field, "h-12")}
-                    />
-                  )}
-                </Field>
-                <div className="flex flex-wrap gap-2">
-                  <button type="button" onClick={() => set({ mobile: null })} className={cn(rowButton, "text-refuse")}>
-                    <Trash2 className="size-4" aria-hidden="true" />
-                    Remove
-                  </button>
-                </div>
+              ) : null}
+              <div className="mt-4">
+                <UploadButton busy={uploading === "mobile"} disabled={Boolean(uploading)} accept="image/png,image/jpeg,image/webp" onFile={(file) => uploadImage(file, "mobile")}>
+                  {p.mobile ? "Replace the phone screenshot" : "Add a phone screenshot"}
+                </UploadButton>
               </div>
             </div>
-          ) : null}
-          <label className={cn("btn btn-ghost mt-4 cursor-pointer", uploading && "pointer-events-none opacity-60")}>
-            {uploading === "mobile" ? <LoaderCircle className="animate-spin" aria-hidden="true" /> : <Upload aria-hidden="true" />}
-            {p.mobile ? "Replace the mobile photo" : "Add a mobile photo"}
-            <input
-              type="file"
-              accept="image/png,image/jpeg,image/webp"
-              className="sr-only"
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                e.target.value = "";
-                if (file) uploadImage(file, "mobile");
-              }}
-            />
-          </label>
-        </fieldset>
+          </Panel>
 
-        <fieldset className="sm:col-span-2">
-          <legend className="text-[0.9375rem] font-semibold">Video (optional)</legend>
-          <p className="mt-1 text-[0.8125rem] leading-relaxed text-fg-3">
-            One video. Paste a YouTube, Vimeo or Loom link, or upload an MP4 or WebM up to 50 MB. A link keeps the site light; an upload is
-            stored with the site.
-          </p>
-          <div className="mt-3 grid gap-4">
-            <Field label="Video link or uploaded file">
-              {(id) => (
-                <input
-                  id={id}
-                  value={p.video?.src ?? ""}
-                  maxLength={300}
-                  placeholder="https://www.youtube.com/watch?v=…"
-                  onChange={(e) => set({ video: e.target.value ? { src: e.target.value, caption: p.video?.caption ?? "" } : null })}
-                  aria-invalid={Boolean(p.video?.src && !videoEmbed(p.video.src))}
-                  className={cn(field, "h-12")}
-                />
-              )}
-            </Field>
-            {p.video?.src && !videoEmbed(p.video.src) ? (
-              <p className="text-[0.8125rem] font-semibold text-refuse">Not a link the site can play yet. Use a YouTube, Vimeo or Loom link, or an https link ending in .mp4 or .webm.</p>
-            ) : null}
-            <div className="flex flex-wrap items-center gap-4">
-              <label className={cn("btn btn-ghost cursor-pointer", uploading && "pointer-events-none opacity-60")}>
-                {uploading === "video" ? <LoaderCircle className="animate-spin" aria-hidden="true" /> : <Upload aria-hidden="true" />}
-                {isUploadedVideo(p.video?.src) ? "Replace the uploaded video" : "Upload a video file"}
-                <input
-                  type="file"
-                  accept="video/mp4,video/webm"
-                  className="sr-only"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0];
-                    e.target.value = "";
-                    if (file) uploadVideo(file);
-                  }}
-                />
-              </label>
+          <Panel
+            title="Video"
+            lead="Optional. One video. Paste a YouTube, Vimeo or Loom link, or upload an MP4 or WebM up to 50 MB. A link keeps the site light; an upload is stored with the site."
+          >
+            <div className="ad-fields">
+              <Field
+                className="ad-wide"
+                label="Video link or uploaded file"
+                error={badVideo ? "Not a link the site can play yet. Use a YouTube, Vimeo or Loom link, or an https link ending in .mp4 or .webm." : null}
+              >
+                {(id) => (
+                  <input
+                    id={id}
+                    value={p.video?.src ?? ""}
+                    maxLength={300}
+                    placeholder="https://www.youtube.com/watch?v=…"
+                    onChange={(e) => set({ video: e.target.value ? { src: e.target.value, caption: p.video?.caption ?? "" } : null })}
+                    aria-invalid={badVideo}
+                    className="ad-input"
+                  />
+                )}
+              </Field>
+              <div className="ad-wide ad-actions">
+                <UploadButton busy={uploading === "video"} disabled={Boolean(uploading)} accept="video/mp4,video/webm" onFile={uploadVideo}>
+                  {isUploadedVideo(p.video?.src) ? "Replace the uploaded video" : "Upload a video file"}
+                </UploadButton>
+                {p.video ? (
+                  <button type="button" onClick={() => set({ video: null })} className="ad-btn ad-btn--danger">
+                    <Trash2 aria-hidden="true" />
+                    Remove video
+                  </button>
+                ) : null}
+              </div>
               {p.video ? (
-                <button type="button" onClick={() => set({ video: null })} className="link text-[0.9375rem]">
-                  Remove video
-                </button>
+                <Field className="ad-wide" label="Video caption" hint="What it shows, for example: A two-minute walkthrough of the owner dashboard.">
+                  {(id) => <input id={id} value={p.video?.caption ?? ""} maxLength={240} onChange={(e) => p.video && set({ video: { ...p.video, caption: e.target.value } })} className="ad-input" />}
+                </Field>
               ) : null}
             </div>
-            {p.video ? (
-              <Field label="Video caption" hint="What it shows, for example: A two-minute walkthrough of the owner dashboard.">
-                {(id) => <input id={id} value={p.video?.caption ?? ""} maxLength={240} onChange={(e) => p.video && set({ video: { ...p.video, caption: e.target.value } })} className={cn(field, "h-12")} />}
-              </Field>
+          </Panel>
+
+          <Panel title="Home page">
+            <div className="mt-4">
+              <Switch
+                checked={p.featured}
+                onChange={(value) => set({ featured: value })}
+                label="Feature on the home page"
+                hint="Brings it forward in the orbit of featured work on the home page. Otherwise it appears on the work page only."
+              />
+            </div>
+          </Panel>
+        </div>
+
+        <div className="ad-formbar">
+          <p role="alert" className="ad-formbar__msg" data-error={error ? "" : undefined}>
+            {error ?? "Nothing is on the site until you apply this and then save."}
+          </p>
+          <div className="ad-actions">
+            {onReset ? (
+              <button type="button" onClick={onReset} className="ad-btn">
+                <RotateCcw aria-hidden="true" />
+                Reset to original
+              </button>
             ) : null}
+            <button type="button" onClick={onCancel} className="ad-btn">
+              Cancel
+            </button>
+            <button type="button" onClick={commit} className="em-btn em-btn--hot !min-h-10">
+              <Check aria-hidden="true" />
+              {draft.mode === "new" ? "Add to the list" : "Apply changes"}
+            </button>
           </div>
-        </fieldset>
-
-        <div className="sm:col-span-2">
-          <Toggle checked={p.featured} onChange={(value) => set({ featured: value })} label="Feature on the home page" hint="Gives it a full-width spread on the home page. Otherwise it appears in the work list only." />
         </div>
-      </div>
+      </section>
 
-      <div className="mt-10">
-        <h3 className="text-[0.9375rem] font-semibold">Preview</h3>
-        <p className="mt-1 text-[0.875rem] text-fg-2">This updates as you type. Nothing is on the site until you add it and save.</p>
-        <div className="mt-4">
-          <ProjectPreview project={p} />
-        </div>
-      </div>
-
-      <p role="alert" className="mt-6 min-h-6 font-semibold text-refuse">
-        {error}
-      </p>
-      <div className="mt-2 flex flex-wrap gap-3">
-        <button type="button" onClick={commit} className="btn btn-primary">
-          <Check aria-hidden="true" />
-          {draft.mode === "new" ? "Add to the list" : "Apply changes"}
-        </button>
-        <button type="button" onClick={onCancel} className="btn btn-ghost">
-          Cancel
-        </button>
-        {onReset ? (
-          <button type="button" onClick={onReset} className="btn btn-ghost">
-            <RotateCcw aria-hidden="true" />
-            Reset to original
-          </button>
-        ) : null}
-      </div>
-    </section>
+      <aside className="ad-sticky" aria-label="Preview">
+        <p className="ad-hint !mt-0">Preview. This updates as you type.</p>
+        <ProjectPreview project={{ ...p, slug: address }} index={index} written={written} />
+      </aside>
+    </div>
   );
 }
 
 /**
  * The site panel. Loads the content store, lets you change it, and saves it to Supabase
- * through /api/admin, which rebuilds the live site. Nothing is saved until "Save changes".
+ * through /api/admin, which rebuilds the live site. Nothing is saved until Save.
  */
 export function AdminPanel() {
   const [gate, setGate] = useState<Gate>("loading");
@@ -672,33 +717,65 @@ export function AdminPanel() {
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
 
+  // Ctrl+S or Cmd+S presses Save, as in any editor. A disabled Save ignores the click.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
+        event.preventDefault();
+        document.getElementById("ad-save")?.click();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   if (gate === "loading") {
     return (
-      <div className="shell flex items-center gap-3 py-[calc(var(--spacing-header)+5rem)] text-fg-2">
-        <LoaderCircle className="size-5 animate-spin" aria-hidden="true" />
-        Loading the panel
-      </div>
+      <>
+        <Bar />
+        <div className="ad-shell" aria-busy="true">
+          <div className="ad-side" aria-hidden="true">
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className="ad-skel h-11 w-40 shrink-0 lg:w-full" />
+            ))}
+          </div>
+          <main id="main" tabIndex={-1} className="ad-main outline-none">
+            <p className="sr-only" role="status">
+              Loading the panel
+            </p>
+            <div className="ad-skel h-12 w-64" aria-hidden="true" />
+            <div className="ad-skel mt-4 h-5 w-full max-w-[34rem]" aria-hidden="true" />
+            <div className="mt-10 grid gap-3 xl:max-w-[21rem]" aria-hidden="true">
+              {[0, 1, 2, 3, 4].map((i) => (
+                <div key={i} className="ad-skel h-16" />
+              ))}
+            </div>
+          </main>
+        </div>
+      </>
     );
   }
   if (gate === "signed-out") return <SignIn onDone={load} />;
   if (gate === "no-password") {
     return (
-      <div className="shell py-[calc(var(--spacing-header)+5rem)]">
-        <h1 className="t-display max-w-[18ch]">Set a panel password first</h1>
-        <p className="t-lead mt-6 max-w-[56ch] text-fg-2">
-          Add a line like <code className="font-mono text-[0.9em]">ADMIN_PASSWORD=your-password</code> (at least 8 characters) to the file{" "}
-          <code className="font-mono text-[0.9em]">.env.local</code> in the project folder, then reload this page. On the live site, add it
-          under Environment Variables in the Vercel project settings and redeploy.
+      <GateCard title="Set a panel password first" aside="Setup" wide>
+        <p className="ad-lead">
+          Add a line like <code>ADMIN_PASSWORD=your-password</code> (at least 8 characters) to the file <code>.env.local</code> in the
+          project folder, then reload this page. On the live site, add it under Environment Variables in the Vercel project settings and
+          redeploy.
         </p>
-      </div>
+      </GateCard>
     );
   }
   if (gate === "error" || !store) {
     return (
-      <div className="shell py-[calc(var(--spacing-header)+5rem)]">
-        <h1 className="t-display">The panel could not start</h1>
-        <p className="t-lead mt-6 max-w-[52ch] text-refuse">{gateMessage}</p>
-      </div>
+      <GateCard title="The panel could not start" aside="Error" wide>
+        <p className="ad-lead !text-[var(--em-blood)]">{gateMessage}</p>
+        <button type="button" onClick={() => window.location.reload()} className="em-btn em-btn--ghost mt-6">
+          <RotateCcw aria-hidden="true" />
+          Reload
+        </button>
+      </GateCard>
     );
   }
 
@@ -710,6 +787,7 @@ export function AdminPanel() {
   const setMotion = <K extends keyof MotionSettings>(key: K, value: MotionSettings[K]) => change({ ...store, motion: { ...store.motion, [key]: value } });
 
   const save = async () => {
+    if (!dirty || notice.kind === "saving") return;
     setNotice({ kind: "saving" });
     try {
       const response = await fetch("/api/admin", { method: "PUT", headers: { ...HEADERS, "Content-Type": "application/json" }, body: JSON.stringify(store) });
@@ -744,7 +822,9 @@ export function AdminPanel() {
     ...store.projects.map((project) => ({ kind: "custom" as const, slug: project.slug, project, hidden: false, edited: false })),
   ];
   const current = rows.find((row) => row.slug === selected) ?? rows[0];
+  const currentIndex = current ? rows.indexOf(current) : 0;
   const taken = (slug: string) => rows.some((row) => row.slug === slug);
+  const draftIndex = draft?.slug ? Math.max(0, rows.findIndex((row) => row.slug === draft.slug)) : rows.length;
 
   const commit = (project: StoredProject) => {
     if (!draft) return;
@@ -760,368 +840,443 @@ export function AdminPanel() {
     change({ ...store, overrides });
     setDraft(null);
   };
+  const choose = (slug: string) => {
+    setSelected(slug);
+    setDraft(null);
+    // Below the two-column layout the project sits under the list, so bring it into view.
+    if (!window.matchMedia("(min-width: 1200px)").matches) {
+      window.requestAnimationFrame(() => document.getElementById("project-detail")?.scrollIntoView({ block: "start" }));
+    }
+  };
+  const openForm = (next: Draft) => {
+    setDraft(next);
+    window.scrollTo({ top: 0 });
+  };
 
-  const tabs: { id: Tab; label: string }[] = [
-    { id: "projects", label: "Projects" },
-    { id: "text", label: "Hero and about" },
-    { id: "social", label: "Contact and social" },
-    { id: "motion", label: "Motion" },
-  ];
+  const section = SECTIONS.find((item) => item.id === tab) ?? SECTIONS[0];
   const emailInvalid = !EMAIL_PATTERN.test(store.contact.email.trim());
   const whatsappInvalid = !WHATSAPP_PATTERN.test(cleanWhatsapp(store.contact.whatsapp.trim()));
-  const socialProfiles = SOCIALS.filter(({ id }) => /^https:\/\/\S+$/.test(store.social[id])).map(({ id, label }) => ({ id, label, href: store.social[id] }));
+  const socialProfiles = SOCIALS.filter(({ id }) => /^https:\/\/\S+$/.test(store.social[id].trim())).map(({ id, label }) => ({ id, label }));
+  const state = notice.kind === "saving" ? "saving" : notice.kind === "error" ? "error" : dirty ? "dirty" : "saved";
+  const stateLabel = { saving: "Saving", error: "Not saved", dirty: "Unsaved changes", saved: "All saved" }[state];
 
   return (
-    <div className="pb-36 pt-[var(--spacing-header)]">
-      <div className="shell border-b-2 border-fg pb-10 pt-12">
-        <h1 className="t-display">Site panel</h1>
-        <p className="mt-4 max-w-[64ch] leading-relaxed text-fg-2">
-          Changes are saved to the site&apos;s database when you press Save, and the live site rebuilds itself with them,
-          which takes a minute or two.
-        </p>
-        <div role="tablist" aria-label="Panel sections" className="mt-9 flex flex-wrap gap-2.5">
-          {tabs.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              id={`tab-${item.id}`}
-              aria-selected={tab === item.id}
-              aria-controls={`panel-${item.id}`}
-              onClick={() => setTab(item.id)}
-              className={cn("min-h-11 border-2 border-fg px-5 font-semibold transition-colors", tab === item.id ? "bg-fg text-surface" : "hover:bg-fg hover:text-surface")}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-      </div>
+    <>
+      <Bar>
+        <span className="ad-state" data-state={state} aria-hidden="true">
+          {stateLabel}
+        </span>
+        <button id="ad-save" type="button" onClick={save} disabled={!dirty || notice.kind === "saving"} className="em-btn em-btn--hot" title="Save (Ctrl+S)">
+          {notice.kind === "saving" ? <LoaderCircle className="ad-spin" aria-hidden="true" /> : <Check aria-hidden="true" />}
+          <span>
+            Save<span className="hidden sm:inline"> changes</span>
+          </span>
+        </button>
+      </Bar>
 
-      {/* ---------------------------------------------------------------- projects */}
-      {tab === "projects" ? (
-        <div role="tabpanel" id="panel-projects" aria-labelledby="tab-projects" className="shell grid gap-x-14 gap-y-14 pt-12 lg:grid-cols-12">
-          <section className="lg:col-span-5" aria-labelledby="list-heading">
-            <h2 id="list-heading" className="t-title">
-              On the site
-            </h2>
-            <p className="mt-3 leading-relaxed text-fg-2">Choose a project to see how it looks, edit it or take it off the site.</p>
-            <ul className="mt-6 border-t-2 border-fg">
-              {rows.map((row) => {
-                const active = !draft && row.slug === current?.slug;
-                return (
-                  <li key={row.slug} className="border-b border-line">
-                    <button
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => {
-                        setSelected(row.slug);
-                        setDraft(null);
-                      }}
-                      className={cn("grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-4 text-left transition-colors", active ? "bg-fg text-surface" : "hover:bg-surface-2", row.hidden && !active && "opacity-50")}
-                    >
-                      <span className="min-w-0">
-                        <span className="block truncate font-semibold">{row.project.title}</span>
-                        <span className="t-data mt-1 block truncate opacity-75">
-                          {row.hidden ? "Removed" : row.project.statusLabel || row.project.statusKind}
-                          {row.project.featured && !row.hidden ? " · home page" : ""}
-                          {row.kind === "custom" ? " · added here" : row.edited ? " · edited" : ""}
-                        </span>
-                      </span>
-                      <span data-surface={row.project.surface} className="size-5 shrink-0 border-2 border-current" aria-hidden="true" />
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-            <button type="button" onClick={() => setDraft({ mode: "new", slug: null, project: blank })} className="btn btn-primary mt-7">
-              <Plus aria-hidden="true" />
-              Add a project
-            </button>
-          </section>
-
-          <div className="lg:col-span-7">
-            {draft ? (
-              <ProjectForm
-                key={`${draft.mode}-${draft.slug ?? "new"}`}
-                draft={draft}
-                written={draft.mode === "builtIn" && draft.slug ? (written[draft.slug] ?? []) : []}
-                taken={taken}
-                onChange={(project) => setDraft({ ...draft, project })}
-                onCommit={commit}
-                onCancel={() => setDraft(null)}
-                onReset={draft.mode === "builtIn" && draft.slug && store.overrides[draft.slug] ? () => resetOverride(draft.slug as string) : undefined}
-              />
-            ) : current ? (
-              <section aria-labelledby="preview-heading" className="lg:sticky lg:top-[calc(var(--spacing-header)+2rem)]">
-                <h2 id="preview-heading" className="t-title">
-                  {current.project.title}
-                </h2>
-                <p className="mt-3 leading-relaxed text-fg-2">
-                  {current.hidden
-                    ? "This project is removed from the site. Put it back to show it again."
-                    : current.kind === "custom"
-                      ? "A project you added here."
-                      : current.edited
-                        ? "One of the original case studies, with your edits."
-                        : "One of the original case studies."}
-                </p>
-                <div className="mt-6 flex flex-wrap gap-2.5">
-                  <button type="button" aria-label={`Edit ${current.project.title}`} onClick={() => setDraft({ mode: current.kind, slug: current.slug, project: current.project })} className={rowButton}>
-                    <Pencil className="size-4" aria-hidden="true" />
-                    Edit
-                  </button>
-                  {current.kind === "builtIn" ? (
-                    <button
-                      type="button"
-                      aria-label={`${current.hidden ? "Put back" : "Remove"} ${current.project.title}`}
-                      onClick={() => change({ ...store, hidden: current.hidden ? store.hidden.filter((slug) => slug !== current.slug) : [...store.hidden, current.slug] })}
-                      className={rowButton}
-                    >
-                      {current.hidden ? <Eye className="size-4" aria-hidden="true" /> : <EyeOff className="size-4" aria-hidden="true" />}
-                      {current.hidden ? "Put back" : "Remove"}
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      aria-label={`Delete ${current.project.title}`}
-                      onClick={() => {
-                        change({ ...store, projects: store.projects.filter((p) => p.slug !== current.slug) });
-                        setSelected(null);
-                      }}
-                      className={cn(rowButton, "text-refuse")}
-                    >
-                      <Trash2 className="size-4" aria-hidden="true" />
-                      Delete
-                    </button>
-                  )}
-                  {current.kind === "builtIn" && current.edited ? (
-                    <button type="button" aria-label={`Reset ${current.project.title} to original`} onClick={() => resetOverride(current.slug)} className={rowButton}>
-                      <RotateCcw className="size-4" aria-hidden="true" />
-                      Reset to original
-                    </button>
-                  ) : null}
-                  {!current.hidden ? (
-                    <a href={`/work/${current.slug}`} target="_blank" rel="noopener noreferrer" className={rowButton}>
-                      Open page
-                      <ArrowUpRight className="size-4" aria-hidden="true" />
-                    </a>
-                  ) : null}
-                </div>
-                <div className="mt-8">
-                  <ProjectPreview project={current.project} dimmed={current.hidden} written={current.kind === "builtIn" ? written[current.slug] : undefined} />
-                </div>
-              </section>
-            ) : null}
-          </div>
-        </div>
-      ) : null}
-
-      {/* -------------------------------------------------------------------- text */}
-      {tab === "text" ? (
-        <div role="tabpanel" id="panel-text" aria-labelledby="tab-text" className="shell grid gap-x-14 gap-y-14 pt-12 lg:grid-cols-12">
-          <section className="space-y-7 lg:col-span-6" aria-labelledby="hero-heading">
-            <h2 id="hero-heading" className="t-title">
-              Hero
-            </h2>
-            <div className="grid gap-x-6 gap-y-7 sm:grid-cols-2">
-              <Field label="First big word">
-                {(id) => <input id={id} value={store.hero.wordOne} maxLength={14} onChange={(e) => change({ ...store, hero: { ...store.hero, wordOne: e.target.value } })} className={cn(field, "h-12")} />}
-              </Field>
-              <Field label="Second big word" hint="Leave empty for one word.">
-                {(id) => <input id={id} value={store.hero.wordTwo} maxLength={14} onChange={(e) => change({ ...store, hero: { ...store.hero, wordTwo: e.target.value } })} className={cn(field, "h-12")} />}
-              </Field>
-            </div>
-            <Field label="Headline" hint="One sentence under the big words.">
-              {(id) => <input id={id} value={store.hero.heading} maxLength={120} onChange={(e) => change({ ...store, hero: { ...store.hero, heading: e.target.value } })} className={cn(field, "h-12")} />}
-            </Field>
-            <Field label="Caption">
-              {(id) => <textarea id={id} rows={5} value={store.hero.caption} maxLength={400} onChange={(e) => change({ ...store, hero: { ...store.hero, caption: e.target.value } })} className={cn(field, "py-3 leading-relaxed")} />}
-            </Field>
-            <Toggle checked={store.availability.open} onChange={(value) => change({ ...store, availability: { ...store.availability, open: value } })} label="Open to new work" hint="Shown in the hero, the menu and the contact section." />
-            <Field label="Availability label">
-              {(id) => <input id={id} value={store.availability.label} maxLength={60} onChange={(e) => change({ ...store, availability: { ...store.availability, label: e.target.value } })} className={cn(field, "h-12")} />}
-            </Field>
-          </section>
-          <section className="space-y-7 lg:col-span-6" aria-labelledby="about-heading">
-            <h2 id="about-heading" className="t-title">
-              About page
-            </h2>
-            <Field label="Opening paragraph">
-              {(id) => <textarea id={id} rows={7} value={store.about.intro} maxLength={900} onChange={(e) => change({ ...store, about: { ...store.about, intro: e.target.value } })} className={cn(field, "py-3 leading-relaxed")} />}
-            </Field>
-            <Field label="Background paragraph" hint="Leave empty to hide it.">
-              {(id) => <textarea id={id} rows={7} value={store.about.background} maxLength={900} onChange={(e) => change({ ...store, about: { ...store.about, background: e.target.value } })} className={cn(field, "py-3 leading-relaxed")} />}
-            </Field>
-          </section>
-        </div>
-      ) : null}
-
-      {/* ------------------------------------------------------------------ social */}
-      {tab === "social" ? (
-        <div role="tabpanel" id="panel-social" aria-labelledby="tab-social" className="shell grid gap-x-14 gap-y-14 pt-12 lg:grid-cols-12">
-          <section className="space-y-7 lg:col-span-6" aria-labelledby="contact-heading">
-            <h2 id="contact-heading" className="t-title">
-              Contact
-            </h2>
-            <p className="leading-relaxed text-fg-2">
-              Every Email and WhatsApp button on the site uses these. The number is never shown on the site, only a WhatsApp
-              button that opens a chat with it.
-            </p>
-            <Field label="Business email" hint={emailInvalid ? undefined : "Shown on the site and used by every Email button."}>
-              {(fieldId) => (
-                <>
-                  <input
-                    id={fieldId}
-                    type="email"
-                    value={store.contact.email}
-                    maxLength={160}
-                    placeholder="business@nexoratechnology.me"
-                    aria-invalid={emailInvalid}
-                    onChange={(e) => change({ ...store, contact: { ...store.contact, email: e.target.value } })}
-                    className={cn(field, "h-12")}
-                  />
-                  {emailInvalid ? <p className="mt-2 text-[0.8125rem] font-semibold text-refuse">This is not a full email address, so the old one will be kept.</p> : null}
-                </>
-              )}
-            </Field>
-            <Field label="WhatsApp number" hint={whatsappInvalid ? undefined : "With the country code, e.g. +971 56 361 9584."}>
-              {(fieldId) => (
-                <>
-                  <input
-                    id={fieldId}
-                    type="tel"
-                    value={store.contact.whatsapp}
-                    maxLength={30}
-                    placeholder="+971"
-                    aria-invalid={whatsappInvalid}
-                    onChange={(e) => change({ ...store, contact: { ...store.contact, whatsapp: e.target.value } })}
-                    className={cn(field, "h-12")}
-                  />
-                  {whatsappInvalid ? (
-                    <p className="mt-2 text-[0.8125rem] font-semibold text-refuse">Start with + and the country code, or the old number will be kept.</p>
-                  ) : null}
-                </>
-              )}
-            </Field>
-
-            <h2 id="social-heading" className="t-title pt-7">
-              Social links
-            </h2>
-            <p className="leading-relaxed text-fg-2">
-              Paste the full address of each profile. An icon appears in the footer, on the contact page and on the e-invoicing page
-              as soon as its link is saved. Leave a box empty to hide that icon.
-            </p>
-            {SOCIALS.map(({ id, label }) => {
-              const value = store.social[id];
-              const invalid = Boolean(value) && !/^https:\/\/\S+$/.test(value.trim());
+      <div className="ad-shell">
+        <nav className="ad-side" aria-label="Panel">
+          <div role="tablist" aria-label="Panel sections" aria-orientation="vertical" className="ad-nav">
+            {SECTIONS.map((item) => {
+              const Icon = item.icon;
               return (
-                <Field key={id} label={label} hint={invalid ? undefined : "Must start with https://"}>
-                  {(fieldId) => (
-                    <>
-                      <input
-                        id={fieldId}
-                        type="url"
-                        value={value}
-                        maxLength={300}
-                        placeholder="https://"
-                        aria-invalid={invalid}
-                        onChange={(e) => change({ ...store, social: { ...store.social, [id]: e.target.value } })}
-                        className={cn(field, "h-12")}
-                      />
-                      {invalid ? <p className="mt-2 text-[0.8125rem] font-semibold text-refuse">This needs to start with https:// or it will not be saved.</p> : null}
-                    </>
-                  )}
-                </Field>
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  id={`tab-${item.id}`}
+                  aria-selected={tab === item.id}
+                  aria-controls="panel"
+                  onClick={() => {
+                    setTab(item.id);
+                    window.scrollTo({ top: 0 });
+                  }}
+                  className="ad-nav__item"
+                >
+                  <Icon aria-hidden="true" />
+                  {item.label}
+                  {item.id === "projects" ? <span className="ad-nav__count">{String(rows.filter((row) => !row.hidden).length).padStart(2, "0")}</span> : null}
+                </button>
               );
             })}
-          </section>
-          <section className="lg:col-span-6" aria-labelledby="social-preview-heading">
-            <div className="lg:sticky lg:top-[calc(var(--spacing-header)+2rem)]">
-              <h2 id="social-preview-heading" className="t-title">
-                Preview
-              </h2>
-              <div data-surface="ink" className="mt-5 border-2 border-ink p-6">
-                <p className="t-data text-fg-3">Footer</p>
-                {socialProfiles.length > 0 ? (
-                  <SocialLinks profiles={socialProfiles} className="mt-4" />
-                ) : (
-                  <p className="mt-4 text-fg-2">No icons yet. Add a link to show one.</p>
-                )}
-              </div>
-            </div>
-          </section>
-        </div>
-      ) : null}
-
-      {/* ------------------------------------------------------------------ motion */}
-      {tab === "motion" ? (
-        <div role="tabpanel" id="panel-motion" aria-labelledby="tab-motion" className="shell grid gap-x-14 gap-y-14 pt-12 lg:grid-cols-12">
-          <section className="space-y-7 lg:col-span-6" aria-labelledby="style-heading">
-            <h2 id="style-heading" className="t-title">
-              Style
-            </h2>
-            {(
-              [
-                ["reveal", REVEALS],
-                ["imageMask", MASKS],
-                ["hero", HERO_MODES],
-                ["speed", SPEEDS],
-              ] as const
-            ).map(([key, values]) => (
-              <Field key={key} label={MOTION_HELP[key].label}>
-                {(id) => (
-                  <select id={id} value={store.motion[key]} onChange={(e) => setMotion(key, e.target.value as never)} className={cn(field, "h-12 bg-surface")}>
-                    {values.map((value) => (
-                      <option key={value} value={value}>
-                        {(MOTION_HELP[key].options as Record<string, string>)[value]}
-                      </option>
-                    ))}
-                  </select>
-                )}
-              </Field>
-            ))}
-          </section>
-          <section className="lg:col-span-6" aria-labelledby="switch-heading">
-            <h2 id="switch-heading" className="t-title">
-              Switches
-            </h2>
-            <div className="mt-5 border-t-2 border-fg">
-              {(["smoothScroll", "drift", "flowField", "magnetic"] as const).map((key) => (
-                <Toggle key={key} checked={store.motion[key]} onChange={(value) => setMotion(key, value)} label={MOTION_HELP[key].label} hint={MOTION_HELP[key].hint} />
-              ))}
-            </div>
-            <p className="mt-5 text-[0.875rem] leading-relaxed text-fg-2">
-              Visitors who ask their device for reduced motion always get a still site, whatever is chosen here.
-            </p>
-          </section>
-        </div>
-      ) : null}
-
-      {/* ---------------------------------------------------------------- save bar */}
-      <div data-surface="ink" className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-paper">
-        <div className="shell flex min-h-[4.5rem] flex-wrap items-center justify-between gap-x-6 gap-y-3 py-3.5">
-          <p role="status" aria-live="polite" className="text-[0.9375rem]">
-            {notice.kind === "saving" ? "Saving" : null}
-            {notice.kind === "saved" ? notice.message : null}
-            {notice.kind === "error" ? <span className="text-refuse">{notice.message}</span> : null}
-            {notice.kind === "idle" ? (dirty ? "You have unsaved changes." : "Everything is saved.") : null}
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <button type="button" onClick={signOut} className="btn btn-ghost min-h-11">
+          </div>
+          <div className="ad-side__foot">
+            <a href="/" target="_blank" rel="noopener noreferrer" className="ad-nav__item">
+              <ArrowUpRight aria-hidden="true" />
+              View the site
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+            <button type="button" onClick={signOut} className="ad-nav__item">
               <LogOut aria-hidden="true" />
               Sign out
             </button>
-            <a href="/" target="_blank" rel="noopener noreferrer" className="btn btn-ghost min-h-11" data-arrow="up-right">
-              View the site
-              <ArrowUpRight aria-hidden="true" />
-            </a>
-            <button type="button" onClick={save} disabled={!dirty || notice.kind === "saving"} className="btn btn-primary min-h-11">
-              {notice.kind === "saving" ? <LoaderCircle className="animate-spin" aria-hidden="true" /> : <Check aria-hidden="true" />}
-              Save changes
-            </button>
           </div>
-        </div>
+        </nav>
+
+        <main id="main" tabIndex={-1} className="ad-main outline-none">
+          <div role="tabpanel" id="panel" aria-labelledby={`tab-${tab}`}>
+            <header className="ad-head">
+              <div>
+                <h1 className="ad-title">{section.label}</h1>
+                <p className="ad-lead">{section.lead}</p>
+              </div>
+              {tab === "projects" && !draft ? (
+                <button type="button" onClick={() => openForm({ mode: "new", slug: null, project: blank })} className="em-btn em-btn--ghost">
+                  <Plus aria-hidden="true" />
+                  Add a project
+                </button>
+              ) : null}
+            </header>
+
+            <div role="status" aria-live="polite">
+              {notice.kind === "saved" || notice.kind === "error" ? (
+                <div className="ad-notice" data-kind={notice.kind}>
+                  <p>{notice.message}</p>
+                  <button type="button" onClick={() => setNotice({ kind: "idle" })} aria-label="Dismiss">
+                    <X className="size-4" aria-hidden="true" />
+                  </button>
+                </div>
+              ) : null}
+            </div>
+
+            {/* ---------------------------------------------------------------- projects */}
+            {tab === "projects" ? (
+              draft ? (
+                <ProjectForm
+                  key={`${draft.mode}-${draft.slug ?? "new"}`}
+                  draft={draft}
+                  index={draftIndex}
+                  written={draft.mode === "builtIn" && draft.slug ? (written[draft.slug] ?? []) : []}
+                  taken={taken}
+                  onChange={(project) => setDraft({ ...draft, project })}
+                  onCommit={commit}
+                  onCancel={() => setDraft(null)}
+                  onReset={draft.mode === "builtIn" && draft.slug && store.overrides[draft.slug] ? () => resetOverride(draft.slug as string) : undefined}
+                />
+              ) : rows.length === 0 ? (
+                <div className="ad-panel max-w-xl">
+                  <h2 className="ad-panel__title">No projects yet</h2>
+                  <p className="ad-panel__lead">Add your first one. It gets a card on the work page as soon as you add it and save.</p>
+                  <button type="button" onClick={() => openForm({ mode: "new", slug: null, project: blank })} className="em-btn em-btn--hot mt-5">
+                    <Plus aria-hidden="true" />
+                    Add a project
+                  </button>
+                </div>
+              ) : (
+                <div className="ad-split ad-split--list">
+                  <div className="ad-list">
+                    {GROUP_ORDER.map((group) => {
+                      const inGroup = rows.filter((row) => row.project.group === group);
+                      if (inGroup.length === 0) return null;
+                      return (
+                        <section key={group} className="ad-list__group" aria-label={GROUP_LABELS[group]}>
+                          <p className="ad-list__name em-label" aria-hidden="true">
+                            <span>{GROUP_LABELS[group]}</span>
+                            <span>{String(inGroup.length).padStart(2, "0")}</span>
+                          </p>
+                          <ul className="grid gap-0.5">
+                            {inGroup.map((row) => {
+                              const i = rows.indexOf(row);
+                              const picture = mainPicture(row.kind === "builtIn" ? (written[row.slug] ?? []) : [], row.project);
+                              return (
+                                <li key={row.slug}>
+                                  <button type="button" aria-current={row.slug === current?.slug} data-hidden={row.hidden || undefined} onClick={() => choose(row.slug)} className="ad-row">
+                                    <span className="ad-row__thumb" data-tone={TONES[i % TONES.length]} aria-hidden="true">
+                                      {/* eslint-disable-next-line @next/next/no-img-element -- a panel thumbnail */}
+                                      {picture ? <img src={picture.src} alt="" loading="lazy" /> : row.project.title.replace(/[^\p{L}\p{N}]/gu, "").slice(0, 2)}
+                                    </span>
+                                    <span className="min-w-0">
+                                      <span className="ad-row__title">{row.project.title}</span>
+                                      <span className="ad-row__meta">
+                                        {row.hidden ? "Removed" : row.project.statusLabel || STATUS_LABELS[row.project.statusKind]}
+                                        {row.project.featured && !row.hidden ? " · Home" : ""}
+                                        {row.kind === "custom" ? " · Added here" : row.edited ? " · Edited" : ""}
+                                      </span>
+                                    </span>
+                                    <span className="ad-row__dot" data-kind={row.hidden ? "hidden" : row.project.statusKind} aria-hidden="true" />
+                                  </button>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </section>
+                      );
+                    })}
+                  </div>
+
+                  {current ? (
+                    <section id="project-detail" aria-labelledby="detail-heading" className="ad-sticky scroll-mt-[calc(var(--ad-bar)+4.5rem)]">
+                      <div>
+                        <h2 id="detail-heading" className="ad-panel__title !text-[1.875rem] break-words">
+                          {current.project.title}
+                        </h2>
+                        <p className="ad-lead !mt-2">
+                          {current.hidden
+                            ? "Removed from the site. Put it back to show it again."
+                            : current.kind === "custom"
+                              ? "A project you added here."
+                              : current.edited
+                                ? "One of the original case studies, with your edits."
+                                : "One of the original case studies."}
+                        </p>
+                      </div>
+                      <div className="ad-actions">
+                        <button
+                          type="button"
+                          aria-label={`Edit ${current.project.title}`}
+                          onClick={() => openForm({ mode: current.kind, slug: current.slug, project: current.project })}
+                          className="ad-btn ad-btn--primary"
+                        >
+                          <Pencil aria-hidden="true" />
+                          Edit
+                        </button>
+                        {!current.hidden ? (
+                          <a href={`/work/${current.slug}`} target="_blank" rel="noopener noreferrer" className="ad-btn">
+                            Open its page
+                            <ArrowUpRight aria-hidden="true" />
+                            <span className="sr-only">(opens in a new tab)</span>
+                          </a>
+                        ) : null}
+                        {current.kind === "builtIn" && current.edited ? (
+                          <button type="button" aria-label={`Reset ${current.project.title} to original`} onClick={() => resetOverride(current.slug)} className="ad-btn">
+                            <RotateCcw aria-hidden="true" />
+                            Reset to original
+                          </button>
+                        ) : null}
+                        {current.kind === "builtIn" ? (
+                          <button
+                            type="button"
+                            aria-label={`${current.hidden ? "Put back" : "Remove"} ${current.project.title}`}
+                            onClick={() => change({ ...store, hidden: current.hidden ? store.hidden.filter((slug) => slug !== current.slug) : [...store.hidden, current.slug] })}
+                            className={cn("ad-btn", !current.hidden && "ad-btn--danger")}
+                          >
+                            {current.hidden ? <Eye aria-hidden="true" /> : <EyeOff aria-hidden="true" />}
+                            {current.hidden ? "Put back" : "Remove from site"}
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            aria-label={`Delete ${current.project.title}`}
+                            onClick={() => {
+                              change({ ...store, projects: store.projects.filter((p) => p.slug !== current.slug) });
+                              setSelected(null);
+                            }}
+                            className="ad-btn ad-btn--danger"
+                          >
+                            <Trash2 aria-hidden="true" />
+                            Delete
+                          </button>
+                        )}
+                      </div>
+                      <ProjectPreview
+                        project={current.project}
+                        index={currentIndex}
+                        dimmed={current.hidden}
+                        written={current.kind === "builtIn" ? written[current.slug] : undefined}
+                      />
+                    </section>
+                  ) : null}
+                </div>
+              )
+            ) : null}
+
+            {/* -------------------------------------------------------------------- text */}
+            {tab === "text" ? (
+              <div className="ad-split">
+                <div className="ad-stack">
+                  <Panel title="Hero" lead="The first thing on the home page.">
+                    <div className="ad-fields">
+                      <Field label="First big word">
+                        {(id) => <input id={id} value={store.hero.wordOne} maxLength={14} onChange={(e) => change({ ...store, hero: { ...store.hero, wordOne: e.target.value } })} className="ad-input" />}
+                      </Field>
+                      <Field label="Second big word" hint="Set in oxblood. Leave empty for one word.">
+                        {(id) => <input id={id} value={store.hero.wordTwo} maxLength={14} onChange={(e) => change({ ...store, hero: { ...store.hero, wordTwo: e.target.value } })} className="ad-input" />}
+                      </Field>
+                      <Field className="ad-wide" label="Caption" hint="The paragraph under the big words.">
+                        {(id) => <textarea id={id} rows={4} value={store.hero.caption} maxLength={400} onChange={(e) => change({ ...store, hero: { ...store.hero, caption: e.target.value } })} className="ad-input" />}
+                      </Field>
+                      <Field className="ad-wide" label="Headline" hint="One sentence. The current home page design does not show it; it is kept for when a design does.">
+                        {(id) => <input id={id} value={store.hero.heading} maxLength={120} onChange={(e) => change({ ...store, hero: { ...store.hero, heading: e.target.value } })} className="ad-input" />}
+                      </Field>
+                    </div>
+                  </Panel>
+                  <Panel title="Availability">
+                    <div className="mt-4">
+                      <Switch
+                        checked={store.availability.open}
+                        onChange={(value) => change({ ...store, availability: { ...store.availability, open: value } })}
+                        label="Open to new work"
+                        hint="Shown on the About section and at the foot of every page."
+                      />
+                    </div>
+                    <Field label="Availability label" className="mt-2">
+                      {(id) => <input id={id} value={store.availability.label} maxLength={60} onChange={(e) => change({ ...store, availability: { ...store.availability, label: e.target.value } })} className="ad-input" />}
+                    </Field>
+                  </Panel>
+                  <Panel title="About" lead="Used on the About page and the About section of the home page.">
+                    <div className="ad-fields">
+                      <Field className="ad-wide" label="Opening paragraph">
+                        {(id) => <textarea id={id} rows={6} value={store.about.intro} maxLength={900} onChange={(e) => change({ ...store, about: { ...store.about, intro: e.target.value } })} className="ad-input" />}
+                      </Field>
+                      <Field className="ad-wide" label="Background paragraph" hint="Leave empty to hide it.">
+                        {(id) => <textarea id={id} rows={6} value={store.about.background} maxLength={900} onChange={(e) => change({ ...store, about: { ...store.about, background: e.target.value } })} className="ad-input" />}
+                      </Field>
+                    </div>
+                  </Panel>
+                </div>
+                <aside className="ad-sticky" aria-label="Preview">
+                  <p className="ad-hint !mt-0">Preview of the hero</p>
+                  <div className="ad-hero">
+                    <p className="ad-hero__words">
+                      <span>{store.hero.wordOne.trim() || "Word"}</span>
+                      {store.hero.wordTwo.trim() ? <span>{store.hero.wordTwo}</span> : null}
+                    </p>
+                    <p className="ad-hero__caption">{store.hero.caption.trim() || "Your caption appears here."}</p>
+                  </div>
+                  <p>
+                    <span className="em-chip" data-kind={store.availability.open ? "live" : undefined}>
+                      {store.availability.open ? store.availability.label || "Open to new work" : "Not taking new work"}
+                    </span>
+                  </p>
+                </aside>
+              </div>
+            ) : null}
+
+            {/* ------------------------------------------------------------------ social */}
+            {tab === "social" ? (
+              <div className="ad-split">
+                <div className="ad-stack">
+                  <Panel title="Contact" lead="The number is never shown on the site, only a WhatsApp button that opens a chat with it.">
+                    <div className="ad-fields">
+                      <Field
+                        className="ad-wide"
+                        label="Business email"
+                        hint="Shown at the foot of every page and used by every Email button."
+                        error={emailInvalid ? "This is not a full email address, so the old one will be kept." : null}
+                      >
+                        {(fieldId) => (
+                          <input
+                            id={fieldId}
+                            type="email"
+                            value={store.contact.email}
+                            maxLength={160}
+                            placeholder="business@nexoratechnology.me"
+                            aria-invalid={emailInvalid}
+                            onChange={(e) => change({ ...store, contact: { ...store.contact, email: e.target.value } })}
+                            className="ad-input"
+                          />
+                        )}
+                      </Field>
+                      <Field
+                        className="ad-wide"
+                        label="WhatsApp number"
+                        hint="With the country code, e.g. +971 56 361 9584."
+                        error={whatsappInvalid ? "Start with + and the country code, or the old number will be kept." : null}
+                      >
+                        {(fieldId) => (
+                          <input
+                            id={fieldId}
+                            type="tel"
+                            value={store.contact.whatsapp}
+                            maxLength={30}
+                            placeholder="+971"
+                            aria-invalid={whatsappInvalid}
+                            onChange={(e) => change({ ...store, contact: { ...store.contact, whatsapp: e.target.value } })}
+                            className="ad-input"
+                          />
+                        )}
+                      </Field>
+                    </div>
+                  </Panel>
+                  <Panel
+                    title="Social links"
+                    lead="Paste the full address of each profile. A saved link appears by name at the foot of every page and on the contact page, and as an icon on the e-invoicing page. Leave a box empty to hide it."
+                  >
+                    <div className="ad-fields">
+                      {SOCIALS.map(({ id, label }) => {
+                        const value = store.social[id];
+                        const invalid = Boolean(value) && !/^https:\/\/\S+$/.test(value.trim());
+                        return (
+                          <Field key={id} label={label} hint="Must start with https://" error={invalid ? "This needs to start with https:// or it will not be saved." : null}>
+                            {(fieldId) => (
+                              <input
+                                id={fieldId}
+                                type="url"
+                                value={value}
+                                maxLength={300}
+                                placeholder="https://"
+                                aria-invalid={invalid}
+                                onChange={(e) => change({ ...store, social: { ...store.social, [id]: e.target.value } })}
+                                className="ad-input"
+                              />
+                            )}
+                          </Field>
+                        );
+                      })}
+                    </div>
+                  </Panel>
+                </div>
+                <aside className="ad-sticky" aria-label="Preview">
+                  <p className="ad-hint !mt-0">Preview of the foot of every page</p>
+                  <div className="ad-band">
+                    <span className="em-label">Email</span>
+                    <p className="ad-band__email">{emailInvalid ? "Not a full address yet" : store.contact.email.trim()}</p>
+                    <div className="ad-band__foot">
+                      {socialProfiles.length > 0 ? (
+                        socialProfiles.map((profile) => (
+                          <span key={profile.id} className="em-label">
+                            {profile.label}
+                          </span>
+                        ))
+                      ) : (
+                        <span className="em-label">No profiles yet</span>
+                      )}
+                      <span className="em-label">Privacy</span>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+            ) : null}
+
+            {/* ------------------------------------------------------------------ motion */}
+            {tab === "motion" ? (
+              <div className="grid items-start gap-5 xl:grid-cols-2">
+                <Panel title="Style">
+                  <div className="ad-fields !grid-cols-1">
+                    {(
+                      [
+                        ["reveal", REVEALS],
+                        ["imageMask", MASKS],
+                        ["hero", HERO_MODES],
+                        ["speed", SPEEDS],
+                      ] as const
+                    ).map(([key, values]) => (
+                      <Field key={key} label={MOTION_HELP[key].label}>
+                        {(id) => (
+                          <select id={id} value={store.motion[key]} onChange={(e) => setMotion(key, e.target.value as never)} className="ad-input">
+                            {values.map((value) => (
+                              <option key={value} value={value}>
+                                {(MOTION_HELP[key].options as Record<string, string>)[value]}
+                              </option>
+                            ))}
+                          </select>
+                        )}
+                      </Field>
+                    ))}
+                  </div>
+                </Panel>
+                <Panel title="Switches">
+                  <div className="mt-4">
+                    {(["smoothScroll", "drift", "flowField", "magnetic"] as const).map((key) => (
+                      <Switch key={key} checked={store.motion[key]} onChange={(value) => setMotion(key, value)} label={MOTION_HELP[key].label} hint={MOTION_HELP[key].hint} />
+                    ))}
+                  </div>
+                </Panel>
+              </div>
+            ) : null}
+          </div>
+        </main>
       </div>
-    </div>
+    </>
   );
 }
