@@ -1343,3 +1343,188 @@ html:has([data-direction="ember"]) {
 .em-avatar[data-fallback] {
   background: url("/founder.webp") center 30% / cover;
 }
+
+/* ---------------------------------------------------------------- the bar's buttons and the phone menu */
+.em-nav__wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgb(26 25 22 / 0.35);
+  transition: background-color 200ms, color 200ms, box-shadow 200ms;
+}
+.em-nav__wa:hover {
+  background: var(--em-blood);
+  color: var(--em-paper);
+  box-shadow: none;
+}
+.em-nav__menu {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: var(--em-ink);
+  color: var(--em-paper);
+}
+.em-nav__bars {
+  position: relative;
+  width: 1.1rem;
+  height: 0.7rem;
+}
+.em-nav__bars i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), top 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.em-nav__bars i:first-child { top: 0; }
+.em-nav__bars i:last-child { top: calc(100% - 1.5px); }
+.em-nav.is-open .em-nav__bars i:first-child { top: calc(50% - 0.75px); transform: rotate(45deg); }
+.em-nav.is-open .em-nav__bars i:last-child { top: calc(50% - 0.75px); transform: rotate(-45deg); }
+@media (max-width: 767px) {
+  .em-nav__wa {
+    width: 2.75rem;
+    padding: 0;
+    justify-content: center;
+  }
+  .em-nav__wa-label {
+    display: none;
+  }
+}
+/* Open, the bar turns to ink with the panel beneath it. */
+.em-nav.is-open {
+  background: var(--em-ink);
+  color: var(--em-paper);
+  border-bottom-color: rgb(239 233 223 / 0.12);
+  z-index: 75;
+}
+.em-nav.is-open .em-nav__logo {
+  color: var(--em-paper);
+}
+.em-nav.is-open .em-nav__wa {
+  box-shadow: inset 0 0 0 1px rgb(239 233 223 / 0.35);
+}
+.em-nav.is-open .em-nav__menu {
+  background: var(--em-paper);
+  color: var(--em-ink);
+}
+.em-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 74;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6.5rem var(--em-gutter) calc(6.5rem + env(safe-area-inset-bottom));
+  background: var(--em-ink);
+  color: var(--em-paper);
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 650ms cubic-bezier(0.76, 0, 0.24, 1), visibility 0s 650ms;
+  perspective: 900px;
+}
+.em-menu.is-open {
+  visibility: visible;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 650ms cubic-bezier(0.76, 0, 0.24, 1), visibility 0s;
+}
+.em-menu__links {
+  display: grid;
+  gap: 0.25rem;
+}
+.em-menu__links a,
+.em-menu__foot {
+  opacity: 0;
+  transform: translateY(40px) rotateX(-55deg);
+  transform-origin: 50% 100%;
+  transition: opacity 500ms, transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.em-menu.is-open .em-menu__links a,
+.em-menu.is-open .em-menu__foot {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(200ms + var(--i) * 60ms);
+}
+.em-menu__links a {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid rgb(239 233 223 / 0.12);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: clamp(2.6rem, 13vw, 4.5rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.em-menu__links a .em-label {
+  color: rgb(239 233 223 / 0.5);
+}
+.em-menu__links a[aria-current="page"] {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--em-paper);
+}
+.em-menu__foot {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+.em-menu__mail {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  color: rgb(239 233 223 / 0.7);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (min-width: 768px) {
+  .em-menu {
+    display: none;
+  }
+}
+
+/* The stack on a phone: the four layers become a row of chips that light up in turn. */
+@media (max-width: 999px) {
+  .em-layers {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.4rem;
+    margin-top: 1.25rem;
+  }
+  .em-layers li {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+    padding: 0.55rem 0.5rem;
+    border: 1px solid var(--em-line);
+    border-radius: 0.6rem;
+  }
+  .em-layers li.is-on {
+    background: var(--em-ink);
+    color: var(--em-paper);
+    border-color: var(--em-ink);
+  }
+  .em-layers li.is-on .em-label {
+    color: rgb(239 233 223 / 0.6);
+  }
+  .em-layers__name {
+    font-size: clamp(0.56rem, 2.35vw, 0.95rem);
+    letter-spacing: -0.01em;
+  }
+  .em-layers li .em-layers__line {
+    display: none;
+  }
+}
+/* The menu button is for phones only; from 768px the sections sit in the bar. */
+@media (min-width: 768px) {
+  .em-nav__menu {
+    display: none;
+  }
+}

@@ -160,8 +160,8 @@ export function EmberMark3D({ trigger }: { trigger: React.RefObject<HTMLElement 
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       wide = w / h > 1.05;
-      camera.position.set(wide ? -0.6 : 0, wide ? 2.4 : 3.6, wide ? 21 : 31);
-      camera.lookAt(wide ? -4.6 : 0, wide ? -0.1 : -4.4, 0);
+      camera.position.set(wide ? -0.6 : 0, wide ? 2.4 : 3.6, wide ? 21 : 40);
+      camera.lookAt(wide ? -4.6 : 0, wide ? -0.1 : -4.6, 0);
       camera.updateProjectionMatrix();
     };
     resize();

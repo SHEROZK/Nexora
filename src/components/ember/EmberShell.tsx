@@ -10,7 +10,7 @@ const callMessage = "Hi, I would like to book a short call about software for my
 export function EmberShell({ children }: { children: React.ReactNode }) {
   return (
     <div data-direction="ember">
-      <EmberNav name={site.name} whatsapp={whatsapp(callMessage)} />
+      <EmberNav name={site.name} whatsapp={whatsapp(callMessage)} email={site.email} />
       <main id="main" tabIndex={-1} className="outline-none">
         {children}
       </main>

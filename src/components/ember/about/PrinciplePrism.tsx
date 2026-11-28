@@ -33,7 +33,7 @@ export function PrinciplePrism({ principles }: { principles: Principle[] }) {
       const bar = el.querySelector<HTMLElement>(".ab-prism__bar i")!;
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add("(prefers-reduced-motion: no-preference) and (min-width: 768px)", () => {
         el.classList.add("is-live");
         const shade = (turn: number) => {
           let front = 0;
