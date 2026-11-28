@@ -30,6 +30,7 @@ import {
   SiWordpress,
 } from "react-icons/si";
 import { emberPath } from "./routes";
+import { EmberAvatar3D } from "./EmberAvatar3D";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -108,7 +109,7 @@ function DubaiClock() {
 }
 
 /**
- * About: the founder's portrait in a 3D frame that turns toward the pointer, with an ID card on it; the story and the facts;
+ * About: the founder as a 3D sculpture of blocks, in a frame that turns toward the pointer, with an ID card on it; the story and the facts;
  * the numbers counting up from the real project list; the toolbox grouped by layer with real icons and how many
  * projects use each; and the principles over a wide photograph of the studio.
  */
@@ -126,7 +127,6 @@ export function EmberAbout({ name, role, intro, background, facts, principles, u
           { rotateX: 22, rotateY: -14, y: 60 },
           { rotateX: 0, rotateY: 0, y: 0, ease: "none", scrollTrigger: { trigger: ".em-ab__top", start: "top 85%", end: "top 25%", scrub: true } },
         );
-        gsap.fromTo(".em-ab__frame img", { scale: 1.18, yPercent: -4 }, { scale: 1.02, yPercent: 4, ease: "none", scrollTrigger: { trigger: ".em-ab__top", start: "top bottom", end: "bottom top", scrub: true } });
 
         // Numbers count up once.
         gsap.utils.toArray<HTMLElement>("[data-count]").forEach((n) => {
@@ -204,13 +204,7 @@ export function EmberAbout({ name, role, intro, background, facts, principles, u
           <div className="em-ab__visual">
             <div className="em-ab__tilt">
               <div className="em-ab__frame">
-                <Image
-                  src="/ember/founder-portrait.webp"
-                  alt={`${name}, ${role}`}
-                  fill
-                  sizes="(max-width: 1000px) 90vw, 520px"
-                  className="object-cover"
-                />
+                <EmberAvatar3D label={`${name}, ${role}, as a sculpture of blocks`} />
               </div>
               <div className="em-ab__badge">
                 <p className="em-label">Nexora · ID</p>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
+import { EmberAvatar3D } from "../EmberAvatar3D";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -9,8 +9,8 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /**
- * The daylight photograph as a mounted print with depth: a backing board, the print, and a tag floating in front.
- * The whole mount turns toward the pointer and leans back as the page scrolls past.
+ * The founder's block sculpture on a mount with depth: a backing board, the print, and a tag floating in front.
+ * The mount swings in and leans back as the page scrolls past; the sculpture itself follows the pointer.
  */
 export function AboutPhoto({ tag }: { tag: string }) {
   const root = useRef<HTMLDivElement>(null);
@@ -28,24 +28,6 @@ export function AboutPhoto({ tag }: { tag: string }) {
           ease: "none",
           scrollTrigger: { trigger: el, start: "top 20%", end: "bottom top", scrub: true },
         });
-        if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-        const rx = gsap.quickTo(mount, "rotateX", { duration: 0.8, ease: "power3.out" });
-        const ry = gsap.quickTo(mount, "rotateY", { duration: 0.8, ease: "power3.out" });
-        const move = (e: PointerEvent) => {
-          const r = el.getBoundingClientRect();
-          ry(((e.clientX - r.left) / r.width - 0.5) * 18 - 4);
-          rx(-((e.clientY - r.top) / r.height - 0.5) * 12 + 2);
-        };
-        const leave = () => {
-          rx(4);
-          ry(-8);
-        };
-        window.addEventListener("pointermove", move);
-        el.addEventListener("pointerleave", leave);
-        return () => {
-          window.removeEventListener("pointermove", move);
-          el.removeEventListener("pointerleave", leave);
-        };
       });
       return () => mm.revert();
     },
@@ -53,14 +35,14 @@ export function AboutPhoto({ tag }: { tag: string }) {
   );
 
   return (
-    <div ref={root} className="ab-photo" aria-hidden="true">
+    <div ref={root} className="ab-photo">
       <div className="ab-photo__lean">
         <div className="ab-photo__mount">
           <span className="ab-photo__board" />
           <span className="ab-photo__print">
-            <Image src="/ember/founder-portrait.webp" alt="Sheroze Khan, founder and developer of Nexora" fill sizes="(max-width: 1000px) 80vw, 520px" className="object-cover" priority />
+            <EmberAvatar3D label="Sheroze Khan, founder and developer of Nexora, as a sculpture of blocks" />
           </span>
-          <span className="ab-photo__tag em-label">{tag}</span>
+          <span className="ab-photo__tag em-label" aria-hidden="true">{tag}</span>
         </div>
       </div>
     </div>

@@ -1320,3 +1320,26 @@ html:has([data-direction="ember"]) {
     height: 1.15rem;
   }
 }
+
+/* ---------------------------------------------------------------- the founder as blocks */
+.em-avatar {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: pan-y;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 42%, #f6f1e8 0%, rgb(246 241 232 / 0) 70%),
+    linear-gradient(to bottom, #ece5d9, #ddd2c1);
+}
+.em-avatar:active {
+  cursor: grabbing;
+}
+.em-avatar canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+/* No WebGL: the portrait. */
+.em-avatar[data-fallback] {
+  background: url("/ember/founder-portrait.webp") center / cover;
+}
