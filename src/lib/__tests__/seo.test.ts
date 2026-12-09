@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { projects } from "../../content/projects";
 import { services } from "../../content/services";
-import { siteUrl } from "../../config/site";
-import { breadcrumbSchema, pageMetadata, projectSchema, servicesSchema, siteSchema, siteTitle, workSchema } from "../seo";
+import { siteUrl, socialProfiles } from "../../config/site";
+import { ORG_ID, PERSON_ID, breadcrumbSchema, pageMetadata, profilePageSchema, projectSchema, servicesSchema, siteSchema, siteTitle, workSchema } from "../seo";
 
 describe("page metadata", () => {
   const meta = pageMetadata({ title: "About: how I build", description: "A description.", path: "/about" });
@@ -26,7 +26,7 @@ describe("page metadata", () => {
 describe("structured data", () => {
   it("describes Nexora once and refers to that description from the site", () => {
     const [organization, website] = siteSchema(services)["@graph"];
-    expect(organization["@type"]).toBe("Organization");
+    expect(organization["@type"]).toEqual(["Organization", "ProfessionalService"]);
     expect(organization.name).toBe("Nexora");
     expect(website.publisher).toEqual({ "@id": organization["@id"] });
     expect(organization.knowsAbout).toHaveLength(services.length);
@@ -63,5 +63,45 @@ describe("structured data", () => {
     const trail = breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Work", path: "/work" }, { name: "X", path: "/work/x" }]);
     expect(trail.itemListElement.map((step) => step.position)).toEqual([1, 2, 3]);
     expect(trail.itemListElement[2].item).toBe(`${siteUrl}/work/x`);
+  });
+});
+
+describe("founder and organisation", () => {
+  interface Node {
+    "@type": string | string[];
+    name: string;
+    url: string;
+    image: string;
+    sameAs: string[];
+    founder: { "@id": string };
+    worksFor: { "@id": string };
+    contactPoint: { email: unknown; telephone: unknown }[];
+  }
+  const graph = siteSchema(services)["@graph"];
+  const organization = graph[0] as unknown as Node;
+  const person = graph[2] as unknown as Node;
+
+  it("describes the organisation, the site and the founder", () => {
+    expect(graph).toHaveLength(3);
+    expect(organization["@type"]).toEqual(["Organization", "ProfessionalService"]);
+    expect(organization.founder).toEqual({ "@id": PERSON_ID });
+    expect(organization.sameAs).toEqual(socialProfiles.map((p) => p.href));
+    expect(organization.sameAs).toContain("https://www.linkedin.com/company/145474514/");
+    expect(organization.sameAs.some((href) => href.includes("github"))).toBe(false);
+    expect(typeof organization.contactPoint[0].email).toBe("string");
+    expect(typeof organization.contactPoint[0].telephone).toBe("string");
+  });
+
+  it("describes the founder as a person who works for Nexora", () => {
+    expect(person["@type"]).toBe("Person");
+    expect(person.name).toBe("Sheroze Khan");
+    expect(person.worksFor).toEqual({ "@id": ORG_ID });
+    expect(person.url.startsWith(siteUrl)).toBe(true);
+    expect(person.image.startsWith(siteUrl)).toBe(true);
+    expect(person).not.toHaveProperty("sameAs");
+  });
+
+  it("makes the founder the subject of the about page", () => {
+    expect(profilePageSchema("d").mainEntity).toEqual({ "@id": PERSON_ID });
   });
 });

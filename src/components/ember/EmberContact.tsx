@@ -4,6 +4,15 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { FaWhatsapp } from "react-icons/fa6";
+import { emberNav, emberPath } from "./routes";
+
+/** The footer's site map: home, the main nav, then the pages kept out of the bar. */
+const footerLinks = [
+  { href: emberPath(), label: "Home" },
+  ...emberNav,
+  { href: emberPath("/e-invoicing"), label: "E-invoicing" },
+  { href: emberPath("/privacy"), label: "Privacy" },
+];
 
 interface Props {
   email: string;
@@ -142,11 +151,22 @@ export function EmberContact(props: Props) {
         </a>
       </div>
 
-      <footer className="em-footer em-wrap">
+      <footer className="em-footer em-wrap" role="contentinfo">
         <p className="em-label">
-          {props.name} · {props.location} · {props.timezone}
+          © {props.name} · {props.location} · {props.timezone}
         </p>
-        <ul className="flex flex-wrap gap-6">
+        <nav aria-label="Footer">
+          <ul className="em-footer__nav">
+            {footerLinks.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="em-label hover:!text-[var(--em-accent)]">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <ul className="flex flex-wrap gap-x-6">
           {props.socials.map((s) => (
             <li key={s.id}>
               <a href={s.href} target="_blank" rel="noopener noreferrer" className="em-label hover:!text-[var(--em-accent)]">
@@ -154,11 +174,6 @@ export function EmberContact(props: Props) {
               </a>
             </li>
           ))}
-          <li>
-            <Link href="/privacy" className="em-label hover:!text-[var(--em-accent)]">
-              Privacy
-            </Link>
-          </li>
         </ul>
       </footer>
     </section>

@@ -112,7 +112,7 @@ export function EmberStack({ text, keys, layers, shot, channels, records }: Prop
             <div className="em-stack__object">
               {/* 01 Interface: a real screen. */}
               <div className="em-plane em-plane--ui">
-                <Image src={shot.src} alt="" fill sizes="(max-width: 900px) 80vw, 520px" className="object-cover object-top" />
+                <Image src={shot.src} alt={shot.alt} fill sizes="(max-width: 900px) 80vw, 520px" className="object-cover object-top" />
                 <span className="em-plane__tag">{layers[0].name}</span>
               </div>
               {/* 02 System: one backend, every channel. */}

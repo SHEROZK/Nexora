@@ -1162,11 +1162,43 @@ function withOverride(project: Project): Project {
   };
 }
 
+const blank = (value: string | undefined) => !value || value.trim() === "";
+
+/** Fills any empty image alt or caption with a plain description built from the title. Text already written is kept as it is. */
+export function withImageText(project: Project): Project {
+  const { title } = project;
+  const images = project.images.map((image, i) => {
+    const n = i + 1;
+    if (!blank(image.alt) && !blank(image.caption)) return image;
+    return {
+      ...image,
+      alt: blank(image.alt) ? `${title}: screenshot ${n}` : image.alt,
+      caption: blank(image.caption) ? `Screenshot ${n} of ${title}.` : image.caption,
+    };
+  });
+  const changed = images.some((image, i) => image !== project.images[i]);
+  const mobile = project.mobile;
+  const mobileBlank = mobile !== undefined && (blank(mobile.alt) || blank(mobile.caption));
+  if (!changed && !mobileBlank) return project;
+  return {
+    ...project,
+    images: changed ? images : project.images,
+    mobile:
+      mobile && mobileBlank
+        ? {
+            ...mobile,
+            alt: blank(mobile.alt) ? `${title} on a phone` : mobile.alt,
+            caption: blank(mobile.caption) ? `${title} at phone width.` : mobile.caption,
+          }
+        : mobile,
+  };
+}
+
 /** Everything shown on the site: built-in projects that are not hidden (with any panel edits), then the ones added in the panel. */
 export const projects: Project[] = [
   ...builtInProjects.filter((project) => !store.hidden.includes(project.slug)).map(withOverride),
   ...store.projects.map(fromStore),
-];
+].map(withImageText);
 
 export const featuredProjects = projects.filter((p) => p.featured);
 export const otherProjects = projects.filter((p) => !p.featured);

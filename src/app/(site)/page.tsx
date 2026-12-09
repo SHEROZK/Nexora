@@ -101,7 +101,7 @@ export default function HomePage() {
           { name: "Data", line: "The records the business runs on, kept in one place." },
           { name: "Intelligence", line: "A model with a narrow job and a schema it cannot step outside." },
         ]}
-        shot={{ src: "/shots/ffl-storefront.webp", alt: "" }}
+        shot={{ src: "/shots/ffl-storefront.webp", alt: "The Food For Less storefront: the interface layer of the stack." }}
         channels={["Website", "Mini App", "Kitchen", "Drivers", "Till"]}
         records={["Orders", "Payments", "Deliveries", "Menu"]}
       />

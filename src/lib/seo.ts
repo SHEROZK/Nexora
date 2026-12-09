@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { absoluteUrl, site, siteUrl, socialProfiles } from "@/config/site";
 import type { Project } from "@/content/projects";
 import type { Service } from "@/content/services";
+import type { FaqItem } from "@/content/faq";
 
 /**
  * Everything search engines and link previews read that is not visible page content:
@@ -11,8 +12,19 @@ import type { Service } from "@/content/services";
 /** The home page title, and the fallback for any page that sets none. Kept under 60 characters. */
 export const siteTitle = `${site.name} — Full-Stack Development & AI Engineering in Dubai`;
 
-const ORG_ID = `${siteUrl}/#organization`;
-const WEBSITE_ID = `${siteUrl}/#website`;
+export const ORG_ID = `${siteUrl}/#organization`;
+export const WEBSITE_ID = `${siteUrl}/#website`;
+export const PERSON_ID = `${siteUrl}/#founder`;
+
+/** A fact from the About page's background list, or "" when it is not there. */
+function backgroundFact(label: string): string {
+  return site.background.find((fact) => fact.label === label)?.value ?? "";
+}
+
+/** The languages from the background list, e.g. ["English", "Hindi", "Urdu"]. */
+const languages = backgroundFact("Languages")
+  .split(", ")
+  .filter(Boolean);
 
 interface PageMeta {
   /** Without the site name: the root layout appends it to the <title>. */
@@ -58,7 +70,7 @@ export function siteSchema(services: Service[]) {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
+        "@type": ["Organization", "ProfessionalService"],
         "@id": ORG_ID,
         name: site.name,
         description: site.description,
@@ -69,6 +81,17 @@ export function siteSchema(services: Service[]) {
         address: { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" },
         knowsAbout: services.map((service) => service.title),
         sameAs: socialProfiles.map((profile) => profile.href),
+        image: absoluteUrl("/opengraph-image"),
+        founder: { "@id": PERSON_ID },
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            contactType: "sales",
+            email: site.email,
+            telephone: site.whatsapp,
+            availableLanguage: languages,
+          },
+        ],
       },
       {
         "@type": "WebSite",
@@ -78,6 +101,20 @@ export function siteSchema(services: Service[]) {
         url: siteUrl,
         inLanguage: "en",
         publisher: { "@id": ORG_ID },
+      },
+      {
+        "@type": "Person",
+        "@id": PERSON_ID,
+        name: site.founder.name,
+        jobTitle: site.founder.role,
+        worksFor: { "@id": ORG_ID },
+        ...(site.founder.photo ? { image: absoluteUrl(site.founder.photo) } : {}),
+        url: absoluteUrl("/about"),
+        knowsLanguage: languages,
+        ...(backgroundFact("Education").includes("Mumbai University")
+          ? { alumniOf: { "@type": "CollegeOrUniversity", name: "Mumbai University" } }
+          : {}),
+        address: { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" },
       },
     ],
   };
@@ -114,7 +151,7 @@ export function profilePageSchema(description: string) {
   return {
     ...webPage("ProfilePage", "/about", `About ${site.name}`, description),
     about: { "@id": ORG_ID },
-    mainEntity: { "@id": ORG_ID },
+    mainEntity: { "@id": PERSON_ID },
   };
 }
 
@@ -181,5 +218,19 @@ export function servicesSchema(services: Service[], description: string) {
         },
       })),
     },
+  };
+}
+
+/** FAQPage for the questions on /services. */
+export function faqSchema(items: FaqItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${absoluteUrl("/services")}#faq`,
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
   };
 }

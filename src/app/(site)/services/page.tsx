@@ -3,8 +3,9 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { projects } from "@/content/projects";
 import { services } from "@/content/services";
+import { faq } from "@/content/faq";
 import { PageIntro } from "@/components/ui/PageIntro";
-import { pageMetadata, servicesSchema } from "@/lib/seo";
+import { faqSchema, pageMetadata, servicesSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 const description =
@@ -33,6 +34,7 @@ export default function ServicesPage() {
   return (
     <>
       <JsonLd data={servicesSchema(services, description)} />
+      <JsonLd data={faqSchema(faq)} />
       <PageIntro
         surface="yellow"
         heading={
@@ -106,6 +108,20 @@ export default function ServicesPage() {
             Describe your project
             <ArrowRight aria-hidden="true" />
           </Link>
+        </div>
+      </section>
+
+      <section className="shell grid gap-x-6 gap-y-10 border-t border-line py-[var(--spacing-section)] md:grid-cols-12">
+        <h2 className="t-display md:col-span-5">Questions people ask first</h2>
+        <div className="md:col-span-6 md:col-start-7">
+          <dl className="border-t border-line">
+            {faq.map((item) => (
+              <div key={item.id} id={`faq-${item.id}`} className="border-b border-line py-6" data-reveal="rise">
+                <dt className="t-lead">{item.question}</dt>
+                <dd className="mt-2 max-w-[52ch] text-fg-2">{item.answer}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
     </>

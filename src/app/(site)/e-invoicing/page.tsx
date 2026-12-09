@@ -17,7 +17,7 @@ const description =
   "Technical e-invoicing implementation for UAE businesses: readiness checks, invoice-data cleanup and connecting your existing accounting system to the accredited service provider you choose.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "UAE e-invoicing implementation for businesses and accounting firms",
+  title: "UAE e-invoicing implementation for businesses",
   description,
   path: "/e-invoicing",
 });
@@ -311,7 +311,7 @@ export default function EInvoicingPage() {
         </div>
       </section>
 
-      <section id="contact" data-surface="cobalt" className="py-[var(--spacing-section)]">
+      <section id="einvoicing-contact" data-surface="cobalt" className="py-[var(--spacing-section)]">
         <div className="shell grid gap-x-6 gap-y-8 md:grid-cols-12 md:items-end">
           <h2 className="t-display md:col-span-7">
             Talk it through in <em className="accent">20 minutes</em>

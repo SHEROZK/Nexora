@@ -1,17 +1,13 @@
 {
   "hero": {
-    "caption": "Nexora builds, launches and supports the web apps, back offices and AI features a business runs on. Based in Dubai, and you talk to the person who builds it.",
-    "heading": "Software that runs restaurants and businesses in the UAE.",
+    "caption": "Full-stack developer, AI engineer and creative technologist in Dubai. I design the interface, engineer the system behind it, and put AI to work where it earns its place.",
+    "heading": "I turn rough ideas into working software.",
     "wordOne": "IDEAS MEET",
     "wordTwo": "INTELLIGENCE"
   },
   "about": {
     "intro": "Most software fails at the joins: where the screen meets the API, where the API meets the money, where a model meets real input. I build on both sides of each join, so there is nobody to hand the problem to.",
     "background": "I studied computer science in Mumbai and started out building websites for clients. I later worked in business development, which is where I learned to read a problem from the owner's side of the table. I build software in Dubai now."
-  },
-  "contact": {
-    "email": "business@nexoratechnology.me",
-    "whatsapp": "+971563619584"
   },
   "hidden": [],
   "motion": {
@@ -26,12 +22,16 @@
   },
   "social": {
     "x": "",
-    "github": "https://github.com/SHEROZK",
+    "github": "",
     "tiktok": "",
     "youtube": "",
-    "facebook": "",
-    "linkedin": "",
-    "instagram": ""
+    "facebook": "https://www.facebook.com/profile.php?id=61596384045433",
+    "linkedin": "https://www.linkedin.com/company/145474514/",
+    "instagram": "https://www.instagram.com/nexora_techn/"
+  },
+  "contact": {
+    "email": "business@nexoratechnology.me",
+    "whatsapp": "+971508898312"
   },
   "projects": [
     {
@@ -136,19 +136,26 @@
       "video": null,
       "images": [
         {
-          "alt": "",
+          "alt": "Ivy Tile home page: a navy header with a categories menu, a quotation button and product search, above a banner of a living room finished in large stone-effect tiles.",
           "src": "https://xfeoqaetvdpfoscnvyjd.supabase.co/storage/v1/object/public/media/shots/ivy-tile-mw0e7vqo.png",
           "width": 1920,
           "height": 1053,
-          "caption": ""
+          "caption": "The home page, with the category menu, quotation request and product search."
+        },
+        {
+          "alt": "Ivy Tile product page: a room photo of a matt 120 × 60 cm tile beside its price per square metre and per box, a calculator for how many boxes to order, and delivery and collection details.",
+          "src": "https://xfeoqaetvdpfoscnvyjd.supabase.co/storage/v1/object/public/media/shots/ivy-tile-mw0g19ee.png",
+          "width": 1920,
+          "height": 1053,
+          "caption": "A product page, with a calculator that rounds an area up to whole boxes."
         }
       ],
       "mobile": {
-        "alt": "",
+        "alt": "Ivy Tile catalogue on a phone: a two-column grid of tiles, each with its size, finish, price per square metre and per box, and an Add To Cart button.",
         "src": "https://xfeoqaetvdpfoscnvyjd.supabase.co/storage/v1/object/public/media/shots/ivy-tile-mw0e79l3.jpg",
         "width": 738,
         "height": 1600,
-        "caption": ""
+        "caption": "The catalogue at phone width, priced per square metre and per box."
       },
       "points": [
         "Store setup on WordPress and WooCommerce",
@@ -165,7 +172,7 @@
       "roleNote": "",
       "roleTitle": "Website build",
       "statusKind": "live",
-      "statusNote": "A redevelopment in progress. No launch date, sales or traffic figures are stated here.",
+      "statusNote": "",
       "statusLabel": "Live"
     },
     {
@@ -194,7 +201,7 @@
       "roleNote": "",
       "roleTitle": "Creator and editor",
       "statusKind": "live",
-      "statusNote": "Offered as a service. Examples will be added here.",
+      "statusNote": "",
       "statusLabel": "Service"
     },
     {
@@ -224,7 +231,7 @@
       "roleNote": "",
       "roleTitle": "Optimisation",
       "statusKind": "live",
-      "statusNote": "Offered as a service. Examples will be added here.",
+      "statusNote": "",
       "statusLabel": "Service"
     },
     {
@@ -250,7 +257,10 @@
         "Vitest"
       ],
       "title": "Daftar - A complete management system",
-      "video": null,
+      "video": {
+        "src": "https://xfeoqaetvdpfoscnvyjd.supabase.co/storage/v1/object/public/media/videos/daftar-a-complete-management-system-mwlu5b3u.mp4",
+        "caption": ""
+      },
       "images": [
         {
           "alt": "Dashboard",
@@ -275,27 +285,135 @@
         }
       ],
       "mobile": {
-        "alt": "",
+        "alt": "Daftar phone app home screen: a reminder that salaries for 12 staff are due in two days, a Needs attention list of documents due or overdue, this week's cheques and a Scan document button.",
         "src": "https://xfeoqaetvdpfoscnvyjd.supabase.co/storage/v1/object/public/media/shots/daftar-a-complete-management-system-mw0e0ovh.png",
         "width": 780,
         "height": 1688,
-        "caption": ""
+        "caption": "The phone app's home screen: salaries, renewals and cheques due this week."
       },
       "points": [
         "I designed and built the whole product: the database, the backend, the web portal and the mobile app. I started by writing the product spec and laying out every screen on a design canvas. After that I built it in small slices, around 35 so far, each one tested before the next began."
       ],
-      "summary": "A back office for independent UAE restaurants that tracks salaries, post-dated cheques and document renewals so the owner never misses one, and works alongside the POS they already use.",
+      "summary": "A back office for independent UAE businesses that tracks salaries, post-dated cheques and document renewals so the owner never misses one, and works alongside the POS they already use.",
       "surface": "cobalt",
       "category": "Back-office system for companies or businesses in the UAE",
       "featured": true,
       "overview": [
-        "Daftar is a back office SOFTWARE for independent businesses or SME in the UAE with one to more branch. Most of these owners run payroll, cheques and licence renewals out of Excel, WhatsApp and paper chequebooks and more. Daftar puts that work in one place without replacing the restaurant’s POS.\nThe owner and office team use a web portal. It covers company documents with expiry tracking, a calendar of post-dated cheques, employee records, rosters and attendance, leave, and payroll. Payroll produces WPS salary files and payslips but never moves money itself. The portal also handles expenses, supplier bills, daily sales, profit and loss by outlet, VAT summaries, bank statement matching, and exports to Tally Prime.\nA single phone app has three modes. Managers use it for rosters, approvals and receipts. Staff check in, read payslips, and ask for leave, salary advances or letters in English, A"
+        "Daftar is a back office software for independent businesses and SMEs in the UAE with one or more branches. Most of these owners run payroll, cheques and licence renewals out of Excel, WhatsApp and paper chequebooks and more. Daftar puts that work in one place without replacing the restaurant’s POS.\nThe owner and office team use a web portal. It covers company documents with expiry tracking, a calendar of post-dated cheques, employee records, rosters and attendance, leave, and payroll. Payroll produces WPS salary files and payslips but never moves money itself. The portal also handles expenses, supplier bills, daily sales, profit and loss by outlet, VAT summaries, bank statement matching, and exports to Tally Prime.\nA single phone app has three modes. Managers use it for rosters, approvals and receipts. Staff check in, read payslips, and ask for leave, salary advances or letters."
       ],
       "roleNote": "",
       "roleTitle": "Sole developer",
       "statusKind": "development",
       "statusNote": "",
-      "statusLabel": "pilot"
+      "statusLabel": "Pilot"
+    },
+    {
+      "slug": "citadel-holdings",
+      "year": "2026",
+      "cover": "",
+      "group": "website",
+      "links": [
+        {
+          "href": "https://citadelcorporation.com/",
+          "label": "Citadel"
+        }
+      ],
+      "stack": [
+        "Node JS",
+        "CSS"
+      ],
+      "title": "Citadel Holdings",
+      "video": {
+        "src": "https://xfeoqaetvdpfoscnvyjd.supabase.co/storage/v1/object/public/media/videos/citadel-holdings-mwm2h3es.mp4",
+        "caption": ""
+      },
+      "images": [
+        {
+          "alt": "Citadel home page: a city skyline at dusk across the water, the heading Building the future of global enterprise, and figures for years of experience, business verticals, countries and international offices.",
+          "src": "https://xfeoqaetvdpfoscnvyjd.supabase.co/storage/v1/object/public/media/shots/citadel-holdings-mwm2ghsv.png",
+          "width": 1901,
+          "height": 1050,
+          "caption": "The home page, with the group's headline figures along the bottom."
+        }
+      ],
+      "mobile": null,
+      "points": [
+        "Designed and development completely"
+      ],
+      "summary": "Citadel Corporation is a multi-sector business group that develops, operates, acquires and invests in high-quality businesses across key industries.",
+      "surface": "red",
+      "category": "An Investment groups website",
+      "featured": true,
+      "overview": [
+        "Showcasing Citadel Corporation, a multi-sector business group that develops, operates, acquires and invests in high-quality businesses across key industries."
+      ],
+      "roleNote": "",
+      "roleTitle": "Sole developer",
+      "statusKind": "live",
+      "statusNote": "",
+      "statusLabel": "Live"
+    },
+    {
+      "slug": "spazio",
+      "year": "2026",
+      "cover": "",
+      "group": "product",
+      "links": [
+        {
+          "href": "https://spazio.nexoratechnology.me/",
+          "label": "Spazio"
+        }
+      ],
+      "stack": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Python",
+        "AI",
+        "Computer Vision",
+        "WebAR",
+        "FastAPI"
+      ],
+      "title": "Spazio",
+      "video": {
+        "src": "https://xfeoqaetvdpfoscnvyjd.supabase.co/storage/v1/object/public/media/videos/spazio-mww7ki9i.mp4",
+        "caption": ""
+      },
+      "images": [
+        {
+          "alt": "Spazio home page: the heading AI room visualiser for tile showrooms beside a mock-up of the app, where a photographed floor shows Nero marble, with product details and a quote request form.",
+          "src": "https://xfeoqaetvdpfoscnvyjd.supabase.co/storage/v1/object/public/media/shots/spazio-mww7k3tl.png",
+          "width": 1505,
+          "height": 1092,
+          "caption": "The home page, showing a customer's room with a chosen tile laid on the floor."
+        }
+      ],
+      "mobile": null,
+      "points": [
+        "Conceived and developed the SPAZIO product vision and architecture.",
+        "Designed the customer visualisation experience and user journeys.",
+        "Developed AI-powered surface detection and segmentation capabilities.",
+        "Worked on realistic material rendering and perspective-correct placement.",
+        "Developed Photo Mode and Live AR visualisation workflows.",
+        "Designed the Designer Studio and Merchant Portal.",
+        "Planned product catalogue and e-commerce integrations.",
+        "Built the platform around a scalable, modular architecture."
+      ],
+      "summary": "An AI-powered interior visualisation platform that lets customers preview flooring, tiles and interior materials in their own spaces before making a decision.",
+      "surface": "ink",
+      "category": "AI-powered interior visualisation and spatial design platform",
+      "featured": true,
+      "overview": [
+        "PAZIO is an AI-powered interior visualisation platform designed to transform how people explore and choose interior materials.",
+        "Customers can upload photographs of their rooms, visualise different flooring and surface materials, experiment with layouts and experience products in their actual spaces through augmented reality.",
+        "The platform brings together AI-powered surface understanding, realistic material rendering, Photo Mode, Live AR, and an interactive design experience.",
+        "SPAZIO also includes a Designer Studio and Merchant Portal, creating an ecosystem for customers, interior designers and material retailers."
+      ],
+      "roleNote": "",
+      "roleTitle": "Founder · Product Architecture · AI Development",
+      "statusKind": "live",
+      "statusNote": "",
+      "statusLabel": "Live"
     }
   ],
   "overrides": {
@@ -323,22 +441,22 @@
         "Tailwind CSS",
         "GSAP"
       ],
-      "title": "PG India",
+      "title": "PG India (For Sale)",
       "video": null,
       "images": [
         {
-          "alt": "Pg India Platform",
+          "alt": "PG India platform",
           "src": "https://xfeoqaetvdpfoscnvyjd.supabase.co/storage/v1/object/public/media/shots/pg-india-mvew9iqn.png",
           "width": 1920,
           "height": 1138,
-          "caption": ""
+          "caption": "Searching for a PG, with filters for budget, deposit, move-in date and gender beside a listing with its rent, deposit and amenities."
         },
         {
-          "alt": "dashboard for tenants",
+          "alt": "Dashboard for tenants",
           "src": "https://xfeoqaetvdpfoscnvyjd.supabase.co/storage/v1/object/public/media/shots/pg-india-mvj4oiz7.png",
           "width": 1920,
           "height": 1200,
-          "caption": ""
+          "caption": "The tenant dashboard: PG Passport progress, saved PGs, booked visits and suggested next steps."
         }
       ],
       "mobile": null,
@@ -391,11 +509,11 @@
       "video": null,
       "images": [
         {
-          "alt": "",
+          "alt": "VentureWorld home page: a dark hero over the Earth at night, the heading Next Generation Of Global Deal Flow, and buttons to explore opportunities and value a business.",
           "src": "https://xfeoqaetvdpfoscnvyjd.supabase.co/storage/v1/object/public/media/shots/ventureworld-mvj4uhcz.png",
           "width": 1888,
           "height": 1049,
-          "caption": ""
+          "caption": "The public home page, with the site chatbot button at bottom left."
         }
       ],
       "mobile": null,
