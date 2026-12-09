@@ -25,9 +25,15 @@ const EASE_OUT_EXPO = "cubic-bezier(0.16, 1, 0.3, 1)";
  * report a hydration mismatch. An animation that holds its final frame achieves the
  * same result and leaves the markup exactly as the server sent it.
  */
-function reveal(el: HTMLElement) {
+function reveal(el: HTMLElement, reduced: boolean) {
   if (revealed.has(el)) return;
   revealed.add(el);
+
+  // Reduced motion still gets a soft fade: nothing moves, but the page does not sit dead still.
+  if (reduced) {
+    el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600 / motionSpeed, easing: "ease-out", fill: "both" });
+    return;
+  }
 
   const kind = el.dataset.reveal;
   const wipe = [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0 0)" }];
@@ -112,9 +118,9 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
     const root = document.documentElement;
     root.classList.add("motion-ready");
 
-    // Nothing to play: the stylesheet already shows everything in these two cases.
+    // Nothing to play: the stylesheet already shows everything.
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced || motion.reveal === "none") return;
+    if (motion.reveal === "none") return;
 
     const targets = [...document.querySelectorAll<HTMLElement>("[data-reveal]")].filter((el) => !revealed.has(el));
     if (!("IntersectionObserver" in window)) {
@@ -126,7 +132,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
           observer.unobserve(entry.target);
-          reveal(entry.target as HTMLElement);
+          reveal(entry.target as HTMLElement, reduced);
         }
       },
       { rootMargin: "0px 0px -10% 0px", threshold: 0.05 },

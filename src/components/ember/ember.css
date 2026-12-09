@@ -1539,3 +1539,69 @@ html:has([data-direction="ember"]) {
     display: none;
   }
 }
+
+/* ---------------------------------------------------------------- phones: a calmer scale and more air */
+/* The display sizes are set for a wall of a screen; at arm's length on a phone they crowd the frame. */
+@media (max-width: 767px) {
+  [data-direction="ember"] {
+    --em-gutter: 1.5rem;
+  }
+  .em-display {
+    line-height: 0.92;
+  }
+  .em-hero__title {
+    font-size: clamp(2.6rem, 11vw, 3.25rem);
+  }
+  #em-work-title,
+  #em-lab-title {
+    font-size: clamp(2.5rem, 11vw, 3rem);
+  }
+  #em-contact-title {
+    font-size: clamp(2.25rem, 10vw, 2.75rem);
+  }
+  .em-stack__text {
+    font-size: clamp(1.35rem, 5.4vw, 1.6rem);
+    line-height: 1.14;
+  }
+  .em-orbit__title {
+    font-size: 1.4rem;
+    line-height: 1;
+  }
+  .em-lab {
+    padding-top: 6.5rem;
+    padding-bottom: 5rem;
+  }
+  .em-card {
+    border-radius: 1.25rem;
+    padding: 1.5rem 1.35rem 1.6rem;
+  }
+  .em-card__text {
+    gap: 0.85rem;
+  }
+  .em-card__num {
+    font-size: 2rem;
+  }
+  .em-card__title {
+    font-size: clamp(1.5rem, 6.6vw, 1.85rem);
+    line-height: 1;
+  }
+  .em-card__body {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .em-ab {
+    padding-block: 6rem;
+  }
+  .em-ab__title {
+    font-size: clamp(2rem, 9vw, 2.5rem);
+  }
+  .em-ab__lead {
+    font-size: 1.05rem;
+  }
+  .em-ab__h3 {
+    font-size: 1.5rem;
+  }
+  .em-ab__num {
+    font-size: 2.75rem;
+  }
+}

@@ -213,6 +213,8 @@ export function EmberMark3D({ trigger }: { trigger: React.RefObject<HTMLElement 
       el.setPointerCapture(e.pointerId);
     };
     const onUp = () => (dragging = false);
+    // Touch screens have no pointer to look toward, so the mark turns slowly on its own.
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     window.addEventListener("pointermove", onMove, { passive: true });
     el.addEventListener("pointerdown", onDown);
     window.addEventListener("pointerup", onUp);
@@ -222,6 +224,10 @@ export function EmberMark3D({ trigger }: { trigger: React.RefObject<HTMLElement 
       if (!dragging) {
         state.targetYaw += state.spinV;
         state.spinV *= 0.94;
+      }
+      if (!finePointer && !reduced && !dragging) {
+        pointer.x = Math.sin(t * 0.45) * 0.9;
+        pointer.y = Math.sin(t * 0.3) * 0.45;
       }
       const lookYaw = state.targetYaw + (reduced ? 0 : pointer.x * 0.35 + Math.sin(t * 0.25) * 0.08);
       const lookPitch = reduced ? 0.08 : 0.08 + pointer.y * 0.12;
