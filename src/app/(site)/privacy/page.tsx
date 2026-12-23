@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import { mailto, site } from "@/config/site";
 import { PageIntro } from "@/components/ui/PageIntro";
+import { gaId } from "@/lib/googleAnalytics";
 import { pageMetadata } from "@/lib/seo";
 
 /**
  * What the site collects and why. Keep it in step with the code: the contact route, the
- * analytics in the root layout and the Meta Pixel. Change `updated` with every edit.
+ * analytics in the root layout, Google Analytics and the Meta Pixel. Change `updated` with every edit.
  */
 
 const description = `What ${site.name} collects when you visit this site or contact us, why, and how to have it removed.`;
 
 export const metadata: Metadata = pageMetadata({ title: "Privacy policy", description, path: "/privacy" });
 
-const updated = "24 November 2026";
+const updated = "23 December 2026";
 
 const sections: { title: string; body: React.ReactNode[] }[] = [
   {
@@ -35,6 +36,25 @@ const sections: { title: string; body: React.ReactNode[] }[] = [
       "Vercel Web Analytics counts page views without cookies and without identifying you. We see totals, such as how many people opened a page, and nothing about a particular visitor.",
     ],
   },
+  // Listed only while it is switched on.
+  ...(gaId
+    ? [
+        {
+          title: "Google Analytics",
+          body: [
+            "We use Google Analytics to see how people find this site, which pages they read, and whether they press a WhatsApp or email link or send the contact form. It sets cookies and sends Google your pages, your device and browser type, and your approximate location. We never send it your name, email or message, and its advertising features are switched off.",
+            <>
+              You can stop this by blocking cookies in your browser, or with{" "}
+              <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="link">
+                Google&rsquo;s opt-out add-on
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              .
+            </>,
+          ],
+        },
+      ]
+    : []),
   {
     title: "Meta Pixel",
     body: [

@@ -15,6 +15,7 @@ import {
   type ContactInput,
 } from "@/lib/contact";
 import { cn } from "@/lib/cn";
+import { gaEvent } from "@/lib/googleAnalytics";
 import { track } from "@/lib/metaPixel";
 
 /** Service ids from the services page, mapped to the closest enquiry type. */
@@ -79,6 +80,8 @@ export function ContactForm({ serverDelivery }: { serverDelivery: boolean }) {
     if (!serverDelivery) {
       window.location.href = mailto(emailSubject(input), emailBody(input));
       setPhase({ name: "handed-off" });
+      // Not a lead yet: the visitor still has to press send in their own email app.
+      gaEvent("contact", { method: "contact_form_email" });
       return;
     }
 
@@ -94,6 +97,7 @@ export function ContactForm({ serverDelivery }: { serverDelivery: boolean }) {
       if (response.ok && result.ok) {
         setPhase({ name: "sent" });
         track("Lead");
+        gaEvent("generate_lead", { method: "contact_form" });
         setValues(empty);
         return;
       }

@@ -9,7 +9,9 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { CommandPalette } from "@/components/navigation/CommandPalette";
 import { Analytics } from "@vercel/analytics/next";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { MetaPixel } from "@/components/analytics/MetaPixel";
+import { gaId } from "@/lib/googleAnalytics";
 import { metaPixelId } from "@/lib/metaPixel";
 import "./globals.css";
 
@@ -109,6 +111,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <CommandPalette />
         <JsonLd data={siteSchema(services)} />
         <Analytics />
+        {gaId && (
+          <Suspense fallback={null}>
+            <GoogleAnalytics id={gaId} />
+          </Suspense>
+        )}
         {metaPixelId && (
           <Suspense fallback={null}>
             <MetaPixel id={metaPixelId} />
