@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { adjacentProjects, getProject, projectIndex, projects, type Project, type ProjectImage } from "@/content/projects";
+import { landingPath, landingsFor } from "@/content/landings";
 import { OrderMachine } from "@/components/interactive/OrderMachine";
 import { PipelineExplorer } from "@/components/interactive/PipelineExplorer";
 import { ProjectVisual, visualCaption } from "@/components/projects/ProjectVisual";
@@ -106,6 +107,7 @@ async function CaseStudy({ params }: Props) {
   if (!project) notFound();
 
   const { previous, next } = adjacentProjects(project.slug);
+  const related = landingsFor(project.slug);
   const number = projectIndex(project.slug);
   const prints = project.images.filter((image) => !isStrip(image));
   const strips = project.images.filter(isStrip);
@@ -232,6 +234,19 @@ async function CaseStudy({ params }: Props) {
 
         <div className="em-wrap mt-20 md:mt-28">
           <Blocks project={project} />
+          {related.length > 0 ? (
+            <Block title="Need something like this?">
+              <ul className="flex flex-wrap gap-3">
+                {related.map((landing) => (
+                  <li key={landing.slug}>
+                    <Link href={emberPath(landingPath(landing.slug))} className="em-btn em-btn--ghost h-auto whitespace-normal py-2.5">
+                      {landing.name} <span aria-hidden="true">→</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </Block>
+          ) : null}
         </div>
 
         {/* Next project: its screen cut into slats that spin away on hover, leaving the ink. */}

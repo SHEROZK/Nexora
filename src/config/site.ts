@@ -15,8 +15,13 @@ function originFrom(value: string | undefined) {
   return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
 }
 
-const envUrl = originFrom(process.env.NEXT_PUBLIC_SITE_URL);
 const domain = "nexoratechnology.me";
+
+/**
+ * The host redirects www to the bare domain. A canonical address that redirects is one search engines
+ * may refuse to index, so a "www." in the setting is dropped for the site's own domain.
+ */
+const envUrl = originFrom(process.env.NEXT_PUBLIC_SITE_URL)?.replace(`//www.${domain}`, `//${domain}`) ?? null;
 const productionUrl = `https://${domain}`;
 
 export const site = {
@@ -26,7 +31,7 @@ export const site = {
   positioning: "AI Engineering & Creative Technology",
   /** Used in metadata and the social preview. */
   description:
-    "Nexora is a full-stack development and AI engineering practice in Dubai, building digital products, the systems behind them, and the AI workflows inside them.",
+    "Nexora is Sheroze Khan's software practice in Dubai. It builds websites, CRM and restaurant systems, business automation and custom software.",
   /** The site's own domain. Products Nexora runs itself live on it or a subdomain of it. */
   domain,
   location: "Dubai, UAE",

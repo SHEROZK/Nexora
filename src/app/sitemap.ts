@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/config/site";
+import { landingPath, landings, PRICES_CHECKED } from "@/content/landings";
 import { projects } from "@/content/projects";
 
 /** Generated from the route list and the project content, so new case studies appear on their own. */
@@ -17,6 +18,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...pages.map((page) => ({ url: absoluteUrl(page.path), changeFrequency: "monthly" as const, priority: page.priority })),
+    ...landings.map((landing) => ({
+      url: absoluteUrl(landingPath(landing.slug)),
+      lastModified: PRICES_CHECKED.iso,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
     ...projects.map((project) => ({
       url: absoluteUrl(`/work/${project.slug}`),
       changeFrequency: "monthly" as const,

@@ -1,5 +1,6 @@
 import { absoluteUrl, site, siteUrl, socialProfiles } from "@/config/site";
 import { faq } from "@/content/faq";
+import { landingPath, landings } from "@/content/landings";
 import { projects } from "@/content/projects";
 import { services } from "@/content/services";
 import { siteTitle } from "@/lib/seo";
@@ -22,8 +23,9 @@ const pages = [
     name: "Services",
     url: absoluteUrl("/services"),
     description:
-      "Full-stack product development, AI integration, backend engineering, generative workflows, creative frontend and architecture, each tied to a real project.",
+      "Websites, CRM, restaurant systems, business automation and custom software for small businesses in Dubai, each tied to a project you can check.",
   },
+  ...landings.map((landing) => ({ name: landing.title, url: absoluteUrl(landingPath(landing.slug)), description: landing.description })),
   {
     name: "UAE e-invoicing",
     url: absoluteUrl("/e-invoicing"),

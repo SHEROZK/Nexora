@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { absoluteUrl, site, siteUrl, socialProfiles } from "@/config/site";
 import type { Project } from "@/content/projects";
 import type { Service } from "@/content/services";
-import type { FaqItem } from "@/content/faq";
+import { landingPath, PRICES_CHECKED, type Landing } from "@/content/landings";
 
 /**
  * Everything search engines and link previews read that is not visible page content:
@@ -10,7 +10,7 @@ import type { FaqItem } from "@/content/faq";
  */
 
 /** The home page title, and the fallback for any page that sets none. Kept under 60 characters. */
-export const siteTitle = `${site.name} — Full-Stack Development & AI Engineering in Dubai`;
+export const siteTitle = `${site.name} — Websites, CRM & Business Software in Dubai`;
 
 export const ORG_ID = `${siteUrl}/#organization`;
 export const WEBSITE_ID = `${siteUrl}/#website`;
@@ -45,7 +45,7 @@ const brandCard = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: `${site.name} logo: full-stack development and AI engineering in Dubai`,
+  alt: `${site.name} logo: websites, CRM and business software in Dubai`,
 };
 
 /**
@@ -79,6 +79,7 @@ export function siteSchema(services: Service[]) {
         email: `mailto:${site.email}`,
         telephone: site.whatsapp,
         address: { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" },
+        areaServed: { "@type": "Country", name: "United Arab Emirates" },
         knowsAbout: services.map((service) => service.title),
         sameAs: socialProfiles.map((profile) => profile.href),
         image: absoluteUrl("/opengraph-image"),
@@ -221,12 +222,31 @@ export function servicesSchema(services: Service[], description: string) {
   };
 }
 
-/** FAQPage for the questions on /services. */
-export function faqSchema(items: FaqItem[]) {
+/** One service page: the page, and the service it describes. */
+export function landingSchema(landing: Landing) {
+  const path = landingPath(landing.slug);
+  return {
+    ...webPage("WebPage", path, landing.title, landing.description),
+    dateModified: PRICES_CHECKED.iso,
+    mainEntity: {
+      "@type": "Service",
+      "@id": `${absoluteUrl(path)}#service`,
+      name: landing.title,
+      serviceType: landing.name,
+      description: landing.answer,
+      provider: { "@id": ORG_ID },
+      areaServed: { "@type": "Country", name: "United Arab Emirates" },
+      url: absoluteUrl(path),
+    },
+  };
+}
+
+/** FAQPage for the questions shown on one page. */
+export function faqSchema(items: { question: string; answer: string }[], path = "/services") {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "@id": `${absoluteUrl("/services")}#faq`,
+    "@id": `${absoluteUrl(path)}#faq`,
     mainEntity: items.map((item) => ({
       "@type": "Question",
       name: item.question,

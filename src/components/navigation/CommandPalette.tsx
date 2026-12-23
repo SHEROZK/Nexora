@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { ArrowUp, ArrowUpRight, Check, Copy, CornerDownLeft, FileText, Mail, Search } from "lucide-react";
 import { navigation } from "@/config/navigation";
 import { mailto, site, socialProfiles } from "@/config/site";
+import { landingPath, landings } from "@/content/landings";
 import { projects } from "@/content/projects";
 import { cn } from "@/lib/cn";
 import { lockScroll, scrollToTop, unlockScroll } from "@/lib/scroll";
@@ -61,6 +62,13 @@ export function CommandPalette() {
         group: "Go to" as const,
         label: item.label,
         run: go(item.href),
+      })),
+      ...landings.map((landing) => ({
+        id: `service-${landing.slug}`,
+        group: "Go to" as const,
+        label: landing.name,
+        keywords: `service price cost ${landing.title}`,
+        run: go(landingPath(landing.slug)),
       })),
       ...projects.map((project) => ({
         id: `project-${project.slug}`,

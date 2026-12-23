@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { projects } from "@/content/projects";
+import { landingPath, landings } from "@/content/landings";
 import { services } from "@/content/services";
 import { faq } from "@/content/faq";
 import { PageIntro } from "@/components/ui/PageIntro";
@@ -9,9 +10,9 @@ import { faqSchema, pageMetadata, servicesSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 const description =
-  "Full-stack product development, AI integration, backend engineering, generative workflows, creative frontend and architecture, each tied to a real project.";
+  "Websites, CRM, restaurant systems, business automation and custom software for small businesses in Dubai, each tied to a project you can check.";
 
-export const metadata: Metadata = pageMetadata({ title: "Services: full-stack, AI and backend development", description, path: "/services" });
+export const metadata: Metadata = pageMetadata({ title: "Website, CRM and software services in Dubai", description, path: "/services" });
 
 const projectTitles = Object.fromEntries(projects.map((project) => [project.slug, project.title]));
 
@@ -48,6 +49,20 @@ export default function ServicesPage() {
           every estimate starts from your actual problem.
         </p>
       </PageIntro>
+
+      <nav aria-label="Popular services" className="shell grid gap-x-6 gap-y-10 py-[var(--spacing-section)] md:grid-cols-12">
+        <h2 className="t-display md:col-span-5">What do you need built?</h2>
+        <ul className="border-t border-line md:col-span-6 md:col-start-7">
+          {landings.map((landing) => (
+            <li key={landing.slug} className="border-b border-line">
+              <Link href={landingPath(landing.slug)} className="t-lead link-quiet flex items-center justify-between gap-4 py-5">
+                {landing.name}
+                <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <div className="shell">
         {services.map((service) => (

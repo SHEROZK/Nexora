@@ -4,12 +4,13 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { FaWhatsapp } from "react-icons/fa6";
-import { emberNav, emberPath } from "./routes";
+import { emberNav, emberPath, serviceLinks } from "./routes";
 
 /** The footer's site map: home, the main nav, then the pages kept out of the bar. */
 const footerLinks = [
   { href: emberPath(), label: "Home" },
   ...emberNav,
+  ...serviceLinks,
   { href: emberPath("/e-invoicing"), label: "E-invoicing" },
   { href: emberPath("/privacy"), label: "Privacy" },
 ];
