@@ -59,16 +59,21 @@ export function EmberHero({ lines, kicker, caption, location }: Props) {
       </div>
       <EmberMark3D trigger={root} />
 
-      <div className="em-hero__content em-wrap">
+      <div className="em-hero__content em-wrap" data-coder-stage="desk">
         <p className="em-label mb-6 flex items-center gap-3" data-hero-fade>
           <span className="inline-block h-px w-10 bg-[var(--em-accent)]" aria-hidden="true" />
           {kicker}
         </p>
         <h1 id="em-hero-title" className="em-display em-hero__title" aria-label={lines.join(" ")}>
-          {lines.map((line) => (
+          {lines.map((line, l) => (
             <span key={line} className="em-line" aria-hidden="true">
-              {[...line].map((ch, i) => (
-                <span key={i} className="em-char">
+              {[...line].map((ch, i, all) => (
+                <span
+                  key={i}
+                  className="em-char"
+                  // The pixel coder's desk stands on the last letter of the title.
+                  {...(l === lines.length - 1 && i === all.length - 1 ? { "data-coder-anchor": "", "data-coder-at": "top" } : {})}
+                >
                   {ch === " " ? " " : ch}
                 </span>
               ))}

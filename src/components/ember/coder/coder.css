@@ -1,0 +1,38 @@
+/* The pixel coder: small canvases scaled up with hard pixel edges. */
+[data-coder-stage] {
+  position: relative;
+}
+
+/* Placed on the page by script over its stage: above the page, under the bar (60) and the shutter (95). */
+.px-coder-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 50;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.px-coder {
+  position: absolute;
+  left: 0;
+  top: 0;
+  image-rendering: pixelated;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* A paper rim, so the black hoodie still reads in front of the black letters and on the black shutter. */
+.px-coder--actor {
+  filter: drop-shadow(2px 0 0 #efe9df) drop-shadow(-2px 0 0 #efe9df) drop-shadow(0 2px 0 #efe9df)
+    drop-shadow(0 -2px 0 #efe9df);
+}
+
+/* Above the shutter (z-index 95) on the way out. */
+.px-coder-fixed {
+  position: fixed;
+  inset: 0;
+  z-index: 96;
+  pointer-events: none;
+  overflow: hidden;
+}

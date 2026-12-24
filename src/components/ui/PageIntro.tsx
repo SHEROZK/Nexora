@@ -5,12 +5,14 @@ interface Props {
   /** Each inner page opens on its own colour. */
   surface?: Surface;
   children?: React.ReactNode;
+  /** Clients come to the pixel coder's desk to pay (the Services page). */
+  clients?: boolean;
 }
 
 /** Opening block for every inner page: one large statement on a field of flat colour. */
-export function PageIntro({ heading, surface = "paper", children }: Props) {
+export function PageIntro({ heading, surface = "paper", children, clients = false }: Props) {
   return (
-    <header data-surface={surface} className="border-b-2 border-ink">
+    <header data-surface={surface} className="border-b-2 border-ink" data-coder-stage="desk" data-coder-anchor="" data-coder-at="floor" data-coder-clients={clients ? "" : undefined}>
       <div className="shell pb-16 pt-[calc(var(--spacing-header)+clamp(3rem,8vw,7rem))] md:pb-24">
         <h1 className="t-display max-w-[18ch] text-[clamp(2.25rem,5.4vw,5.25rem)] leading-[0.98]">
           <span className="mask-line">

@@ -37,6 +37,7 @@ export default function ServicesPage() {
       <JsonLd data={servicesSchema(services, description)} />
       <JsonLd data={faqSchema(faq)} />
       <PageIntro
+        clients
         surface="yellow"
         heading={
           <>

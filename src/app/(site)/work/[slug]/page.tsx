@@ -129,15 +129,21 @@ async function CaseStudy({ params }: Props) {
         ])}
       />
       <CaseMotion>
-        <header className="ew-head em-wrap">
+        <header className="ew-head em-wrap" data-coder-stage="desk">
           <Link href={emberPath("/work")} className="em-label inline-flex min-h-11 items-center gap-2 transition-colors hover:!text-[var(--em-blood)]" data-ec-fade>
             <span aria-hidden="true">←</span> All work · {number} of {String(projects.length).padStart(2, "0")}
           </Link>
           <h1 className="ew-title mt-4 break-words" style={{ fontSize: titleSize }} aria-label={project.title}>
-            {project.title.split(" ").map((word, w) => (
+            {project.title.split(" ").map((word, w, words) => (
               <span key={w} className="ew-word" aria-hidden="true">
                 {[...word].map((ch, i) => (
-                  <span key={i} className="ew-char" data-ec-char>
+                  <span
+                    key={i}
+                    className="ew-char"
+                    data-ec-char
+                    // The pixel coder's desk stands on the last letter of the title.
+                    {...(w === words.length - 1 && i === word.length - 1 ? { "data-coder-anchor": "", "data-coder-at": "top" } : {})}
+                  >
                     {ch}
                   </span>
                 ))}

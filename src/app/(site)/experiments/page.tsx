@@ -48,7 +48,7 @@ export default function ExperimentsPage() {
 
   return (
     <TiltScope className="lab-page">
-      <header className="ep-head em-wrap lab-head">
+      <header className="ep-head em-wrap lab-head" data-coder-stage="drum">
         <div className="lab-head__text">
           <KineticTitle kicker={`( The lab · ${String(names.length).padStart(2, "0")} )`} text="Small working models of real systems" keys={["working"]} />
           <p className="ep-lead mt-8" data-rise>

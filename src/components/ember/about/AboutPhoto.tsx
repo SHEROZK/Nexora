@@ -36,7 +36,7 @@ export function AboutPhoto({ tag }: { tag: string }) {
   );
 
   return (
-    <div ref={root} className="ab-photo">
+    <div ref={root} className="ab-photo" data-coder-anchor="">
       <div className="ab-photo__lean">
         <div className="ab-photo__mount">
           <span className="ab-photo__board" />

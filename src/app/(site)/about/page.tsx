@@ -64,7 +64,7 @@ export default function AboutPage() {
     <>
       <JsonLd data={profilePageSchema(description)} />
       <TiltScope className="ab-page">
-        <header className="ep-head em-wrap ab-head">
+        <header className="ep-head em-wrap ab-head" data-coder-stage="pose">
           <div>
             <KineticTitle
               kicker="( About )"

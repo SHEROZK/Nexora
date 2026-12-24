@@ -32,7 +32,7 @@ export default function ContactPage() {
     <>
       <JsonLd data={contactPageSchema(description)} />
       <TiltScope className="ct-page">
-        <header className="ep-head em-wrap ct-head">
+        <header className="ep-head em-wrap ct-head" data-coder-stage="write">
           <div>
             <KineticTitle kicker="( Contact )" text="Have something ambitious in mind?" keys={["ambitious"]} />
             <p className="ep-lead mt-8" data-rise>

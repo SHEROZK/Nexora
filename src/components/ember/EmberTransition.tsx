@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
 import { EMBER } from "./routes";
 import { prefersReducedMotion } from "@/lib/reducedMotion";
+import { coderLeave } from "./coder/bus";
 
 const SLATS = 9;
 
@@ -68,18 +69,21 @@ export function EmberTransition() {
       busy.current = true;
       const el = root.current!;
       const slats = el.querySelectorAll<HTMLElement>(".em-shutter__slat");
-      gsap.set(el, { autoAlpha: 1 });
-      gsap.fromTo(
-        slats,
-        { rotateY: -90 },
-        {
-          rotateY: 0,
-          duration: 0.65,
-          ease: "power3.inOut",
-          stagger: { each: 0.045, from: "edges" },
-          onComplete: () => router.push(url.pathname + url.search + url.hash),
-        },
-      );
+      // The pixel coder gets up first, then walks off across the closing slats.
+      void coderLeave().then(() => {
+        gsap.set(el, { autoAlpha: 1 });
+        gsap.fromTo(
+          slats,
+          { rotateY: -90 },
+          {
+            rotateY: 0,
+            duration: 0.65,
+            ease: "power3.inOut",
+            stagger: { each: 0.045, from: "edges" },
+            onComplete: () => router.push(url.pathname + url.search + url.hash),
+          },
+        );
+      });
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);

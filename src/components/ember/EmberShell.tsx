@@ -2,6 +2,7 @@ import { mailto, site, socialProfiles, whatsapp } from "@/config/site";
 import { EmberNav } from "./EmberNav";
 import { EmberContact } from "./EmberContact";
 import { EmberTransition } from "./EmberTransition";
+import { PixelCoder } from "./coder/PixelCoder";
 import "./ember.css";
 
 const callMessage = "Hi, I would like to book a short call about software for my business.";
@@ -25,6 +26,7 @@ export function EmberShell({ children }: { children: React.ReactNode }) {
         socials={socialProfiles}
         name={site.name}
       />
+      <PixelCoder />
       <EmberTransition />
     </div>
   );

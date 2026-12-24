@@ -47,10 +47,10 @@ export function Envelope({ items }: { items: string[] }) {
   );
 
   return (
-    <div ref={root} className="ct-env">
+    <div ref={root} className="ct-env" data-coder-anchor="">
       <div className="ct-env__body">
         <span className="ct-env__back" aria-hidden="true" />
-        <div className="ct-env__letter">
+        <div className="ct-env__letter" data-coder-target="">
           <p className="em-label">A useful first message covers</p>
           <ul>
             {items.map((item, i) => (

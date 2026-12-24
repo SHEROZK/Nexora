@@ -161,14 +161,18 @@ export function WorkIndex({ title, intro, cards, groups }: Props) {
 
   return (
     <div ref={root}>
-      <header className="ew-head em-wrap">
+      <header className="ew-head em-wrap" data-coder-stage="desk">
         <p className="em-label mb-6" data-ew-fade>
           ( Index · {pad(cards.length)} projects )
         </p>
         <h1 className="ew-title text-[clamp(5rem,22vw,22rem)]" aria-label={title}>
           <span className="ew-mask" aria-hidden="true">
-            {[...title].map((ch, i) => (
-              <span key={i} className="ew-char">
+            {[...title].map((ch, i, all) => (
+              <span
+                key={i}
+                className="ew-char"
+                {...(i === all.length - 1 ? { "data-coder-anchor": "", "data-coder-at": "beside" } : {})}
+              >
                 {ch}
               </span>
             ))}
