@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { motion } from "@/config/site";
+import { MOTION_OK } from "@/lib/reducedMotion";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -36,7 +37,7 @@ export function Drift({ children, className, x = 0, y = 0, rotate = 0, oneWay = 
     () => {
       if (!motion.drift) return;
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add(MOTION_OK, () => {
         const from = oneWay ? 0 : -0.5;
         const to = oneWay ? 1 : 0.5;
         gsap.fromTo(

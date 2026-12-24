@@ -4,6 +4,7 @@ import type { RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { MOTION_OK } from "@/lib/reducedMotion";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -16,7 +17,7 @@ export function useTiltIn(scope: RefObject<HTMLElement | null>) {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add(MOTION_OK, () => {
         gsap.utils.toArray<HTMLElement>("[data-tilt-in]").forEach((el) => {
           gsap.fromTo(
             el,

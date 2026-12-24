@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
 import { EMBER } from "./routes";
+import { prefersReducedMotion } from "@/lib/reducedMotion";
 
 const SLATS = 9;
 
@@ -24,7 +25,7 @@ export function EmberTransition() {
     const el = root.current;
     if (!el) return;
     const slats = el.querySelectorAll<HTMLElement>(".em-shutter__slat");
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = prefersReducedMotion();
     if (!first.current) window.__lenis?.scrollTo(0, { immediate: true, force: true });
     first.current = false;
     if (reduced) {
@@ -61,7 +62,7 @@ export function EmberTransition() {
       // The panel, the API and files are not pages of the site: let them load as usual.
       if (/^\/(admin|api)(\/|$)/.test(url.pathname) || /\.[a-z0-9]{2,5}$/i.test(url.pathname)) return;
       if (url.pathname === location.pathname) return; // same page: let anchors and hashes work
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (prefersReducedMotion()) return;
       e.preventDefault();
       if (busy.current) return;
       busy.current = true;

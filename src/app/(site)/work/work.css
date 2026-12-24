@@ -281,7 +281,13 @@
 [data-direction="ember"] .ec-deck__card figcaption {
   padding: 0.6rem 0.4rem 0.2rem;
 }
-/* Without the scrubbed fan (phones, reduced motion) the deck is a plain column. */
+/* A phone is too narrow for half-width cards: the fan uses most of the screen. */
+@media (max-width: 899px) {
+  [data-direction="ember"] .ec-deck.is-fanning .ec-deck__card {
+    width: min(78vw, calc(52svh * var(--r, 1.6)));
+  }
+}
+/* Without the scrubbed fan (reduced motion) the deck is a plain column. */
 [data-direction="ember"] .ec-deck:not(.is-fanning) .ec-deck__stage {
   height: auto;
   display: grid;
@@ -403,17 +409,16 @@
   transform: translateX(0.5rem);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  [data-direction="ember"] .ew-card,
-  [data-direction="ember"] .ec-next__slat,
-  [data-direction="ember"] .ec-next__title {
-    transition: none;
-  }
-  [data-direction="ember"] .ew-card:hover {
-    --z: 0px;
-  }
-  [data-direction="ember"] .ec-next__slat,
-  [data-direction="ember"] .ec-next:hover .ec-next__slat {
-    transform: rotateY(90deg);
-  }
+/* Reduced motion: only while src/lib/reducedMotion.ts honours it. */
+html.reduce-motion [data-direction="ember"] .ew-card,
+html.reduce-motion [data-direction="ember"] .ec-next__slat,
+html.reduce-motion [data-direction="ember"] .ec-next__title {
+  transition: none;
+}
+html.reduce-motion [data-direction="ember"] .ew-card:hover {
+  --z: 0px;
+}
+html.reduce-motion [data-direction="ember"] .ec-next__slat,
+html.reduce-motion [data-direction="ember"] .ec-next:hover .ec-next__slat {
+  transform: rotateY(90deg);
 }

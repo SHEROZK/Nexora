@@ -5,6 +5,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { MOTION_OK } from "@/lib/reducedMotion";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -29,7 +30,7 @@ export function CapabilityStack({ layers }: { layers: StackLayer[] }) {
     () => {
       const el = root.current!;
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add(MOTION_OK, () => {
         gsap.fromTo(
           el.querySelector(".ab-stack__iso"),
           { "--gap": "10px", rotateZ: -28 },

@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { motion } from "@/config/site";
 import { cn } from "@/lib/cn";
+import { MOTION_OK } from "@/lib/reducedMotion";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -28,7 +29,7 @@ export function Marquee({ words, className, travel = -22 }: Props) {
     () => {
       if (!motion.drift) return;
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add(MOTION_OK, () => {
         gsap.fromTo(
           row.current,
           { xPercent: travel < 0 ? 0 : travel * -1 },

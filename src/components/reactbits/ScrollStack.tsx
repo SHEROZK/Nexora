@@ -8,6 +8,7 @@
  */
 
 import { Children, Fragment, isValidElement, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import { prefersReducedMotion } from "@/lib/reducedMotion";
 
 export interface ScrollStackItemProps {
   children?: ReactNode;
@@ -142,7 +143,7 @@ const ScrollStack = ({
 
     const windowed = useWindowScroll;
     const target = windowed ? window : root;
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const motion = { matches: prefersReducedMotion() };
     const cache = new Map<string, string | number>();
     let frame = 0;
     let glide = 0;

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { ProjectImage } from "@/content/projects";
+import { prefersReducedMotion } from "@/lib/reducedMotion";
 
 /**
  * A project's photos as a pile of prints: the front one nearly square to the page, the
@@ -41,7 +42,7 @@ export function ImageDeck({ images }: { images: ProjectImage[] }) {
     window.clearTimeout(timer.current);
     const moving = direction === 1 ? order[0] : order[count - 1];
     setOrder((current) => (direction === 1 ? [...current.slice(1), current[0]] : [current[count - 1], ...current.slice(0, -1)]));
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (prefersReducedMotion()) {
       setLifted(null);
       return;
     }

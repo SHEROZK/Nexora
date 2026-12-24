@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { OrbitRings3D, RING_COUNTS, type OrbitControl, type RingTile } from "./OrbitRings3D";
 import { emberPath } from "./routes";
+import { MOTION_OK, MOTION_REDUCED } from "@/lib/reducedMotion";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -74,7 +75,7 @@ export function EmberOrbit({ projects, tiles, total }: Props) {
       };
 
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add(MOTION_OK, () => {
         el.classList.add("is-orbiting");
         const n = cards.length;
         const tl = gsap.timeline({
@@ -128,7 +129,7 @@ export function EmberOrbit({ projects, tiles, total }: Props) {
         return () => el.classList.remove("is-orbiting");
       });
 
-      mm.add("(prefers-reduced-motion: reduce)", () => {
+      mm.add(MOTION_REDUCED, () => {
         control.current.open = 1;
       });
 

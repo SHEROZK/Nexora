@@ -5,6 +5,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { FaWhatsapp } from "react-icons/fa6";
 import { emberNav, emberPath, serviceLinks } from "./routes";
+import { prefersReducedMotion } from "@/lib/reducedMotion";
 
 /** The footer's site map: home, the main nav, then the pages kept out of the bar. */
 const footerLinks = [
@@ -39,7 +40,7 @@ export function EmberContact(props: Props) {
     const btn = magnet.current;
     if (!section || !word || !btn) return;
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion()) return;
 
     const chars = [...word.querySelectorAll<HTMLElement>(".em-char")];
     const setters = chars.map((c) => ({

@@ -7,6 +7,7 @@ import gsap from "gsap";
 import { Flip } from "gsap/Flip";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { MOTION_OK, prefersReducedMotion } from "@/lib/reducedMotion";
 
 gsap.registerPlugin(Flip, ScrollTrigger, useGSAP);
 
@@ -46,7 +47,7 @@ export function WorkIndex({ title, intro, cards, groups }: Props) {
     () => {
       const el = root.current!;
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add(MOTION_OK, () => {
         // The title stands up letter by letter, then leans back into depth as the page scrolls on.
         const chars = el.querySelectorAll(".ew-char");
         gsap.fromTo(
@@ -87,7 +88,7 @@ export function WorkIndex({ title, intro, cards, groups }: Props) {
 
       // Pointer lean on mouse devices.
       if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return () => mm.revert();
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => mm.revert();
+      if (prefersReducedMotion()) return () => mm.revert();
       const move = (e: PointerEvent) => {
         const card = (e.target as HTMLElement).closest<HTMLElement>(".ew-card");
         if (!card) return;
@@ -119,7 +120,7 @@ export function WorkIndex({ title, intro, cards, groups }: Props) {
     const state = flipState.current;
     if (!state) return;
     flipState.current = null;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = prefersReducedMotion();
     if (reduced) return;
     // Hold the grid's old height while the cards are lifted out of the flow, so the page below does not jump.
     const grid = root.current!.querySelector<HTMLElement>(".ew-grid")!;

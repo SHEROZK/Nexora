@@ -1,4 +1,5 @@
 import type Lenis from "lenis";
+import { prefersReducedMotion } from "@/lib/reducedMotion";
 
 declare global {
   interface Window {
@@ -24,7 +25,7 @@ export function unlockScroll() {
 }
 
 export function scrollToTop() {
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduced = prefersReducedMotion();
   if (window.__lenis) window.__lenis.scrollTo(0, { immediate: reduced });
   else window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
 }

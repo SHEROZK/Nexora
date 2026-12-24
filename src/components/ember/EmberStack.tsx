@@ -5,6 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { MOTION_OK } from "@/lib/reducedMotion";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -44,7 +45,7 @@ export function EmberStack({ text, keys, layers, shot, channels, records }: Prop
       const wordEls = gsap.utils.toArray<HTMLElement>(".em-word", el);
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add(MOTION_OK, () => {
         el.classList.add("is-live");
         const n = planes.length;
         const tl = gsap.timeline({

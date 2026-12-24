@@ -5,6 +5,7 @@ import { EmberAvatar3D } from "../EmberAvatar3D";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { MOTION_OK } from "@/lib/reducedMotion";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -20,7 +21,7 @@ export function AboutPhoto({ tag }: { tag: string }) {
       const el = root.current!;
       const mount = el.querySelector<HTMLElement>(".ab-photo__mount")!;
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add(MOTION_OK, () => {
         gsap.fromTo(mount, { rotateY: -28, rotateX: 10, z: -200, opacity: 0 }, { rotateY: -8, rotateX: 4, z: 0, opacity: 1, duration: 1.8, ease: "expo.out", delay: 0.45 });
         gsap.to(el.querySelector(".ab-photo__lean"), {
           rotateX: 16,

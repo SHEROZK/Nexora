@@ -4,6 +4,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { MOTION_OK } from "@/lib/reducedMotion";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -33,7 +34,7 @@ export function PrinciplePrism({ principles }: { principles: Principle[] }) {
       const bar = el.querySelector<HTMLElement>(".ab-prism__bar i")!;
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference) and (min-width: 768px)", () => {
+      mm.add(MOTION_OK, () => {
         el.classList.add("is-live");
         const shade = (turn: number) => {
           let front = 0;

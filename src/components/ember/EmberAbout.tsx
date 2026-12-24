@@ -31,6 +31,7 @@ import {
 } from "react-icons/si";
 import { emberPath } from "./routes";
 import { EmberAvatar3D } from "./EmberAvatar3D";
+import { MOTION_OK } from "@/lib/reducedMotion";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -120,7 +121,7 @@ export function EmberAbout({ name, role, intro, background, facts, principles, u
     () => {
       const el = root.current!;
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add(MOTION_OK, () => {
         // The studio frame stands up from lying back, and its picture drifts inside it.
         gsap.fromTo(
           ".em-ab__frame",

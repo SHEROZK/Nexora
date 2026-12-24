@@ -7,6 +7,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MARK } from "@/config/brand";
+import { prefersReducedMotion } from "@/lib/reducedMotion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -38,7 +39,7 @@ export function EmberMark3D({ trigger }: { trigger: React.RefObject<HTMLElement 
   useEffect(() => {
     const el = host.current;
     if (!el) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = prefersReducedMotion();
 
     let renderer: THREE.WebGLRenderer;
     try {

@@ -681,19 +681,18 @@ html:has([data-direction="ember"]) {
 }
 
 /* ---------------------------------------------------------------- reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  [data-direction="ember"] *,
-  [data-direction="ember"] *::before,
-  [data-direction="ember"] *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-  .em-word {
-    opacity: 1;
-  }
-  .em-iris {
-    clip-path: none;
-  }
+/* Reduced motion: only while src/lib/reducedMotion.ts honours it. */
+html.reduce-motion [data-direction="ember"] *,
+html.reduce-motion [data-direction="ember"] *::before,
+html.reduce-motion [data-direction="ember"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+html.reduce-motion .em-word {
+  opacity: 1;
+}
+html.reduce-motion .em-iris {
+  clip-path: none;
 }
 
 /* Near the pointer the email's letters lift and empty to an outline. */

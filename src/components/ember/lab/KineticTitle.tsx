@@ -4,6 +4,7 @@ import { Fragment, useRef } from "react";
 import gsap from "gsap";
 import "./inner.css";
 import { useGSAP } from "@gsap/react";
+import { MOTION_OK } from "@/lib/reducedMotion";
 
 gsap.registerPlugin(useGSAP);
 
@@ -28,7 +29,7 @@ export function KineticTitle({ text, keys = [], kicker, className = "" }: Props)
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add(MOTION_OK, () => {
         gsap.fromTo(
           ".kt-word > span",
           { yPercent: 105, rotateX: -78, opacity: 0 },

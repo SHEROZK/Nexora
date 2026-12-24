@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { motion } from "@/config/site";
+import { MOTION_OK } from "@/lib/reducedMotion";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -27,7 +28,7 @@ export function HeroMotion({ children, className }: { children: React.ReactNode;
 
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add(MOTION_OK, () => {
         const scroll = { trigger: el, start: "top top", end: "bottom top", scrub: 0.5 };
         gsap.to("[data-word='1']", { xPercent: -6, ease: "none", scrollTrigger: scroll });
         gsap.to("[data-word='2']", { xPercent: 6, ease: "none", scrollTrigger: scroll });
@@ -39,7 +40,7 @@ export function HeroMotion({ children, className }: { children: React.ReactNode;
       });
 
       if (motion.hero === "full") {
-        mm.add("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
+        mm.add(`${MOTION_OK} and (hover: hover) and (pointer: fine)`, () => {
           const layers = gsap.utils.toArray<HTMLElement>("[data-depth]", el).map((layer) => ({
             depth: Number(layer.dataset.depth),
             x: gsap.quickTo(layer, "x", { duration: 0.9, ease: "power3.out" }),

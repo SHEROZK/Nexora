@@ -8,6 +8,7 @@ import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 import Lenis from "lenis";
 import { motion, motionSpeed } from "@/config/site";
+import { prefersReducedMotion } from "@/lib/reducedMotion";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
@@ -67,7 +68,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
   // 1. Smooth scrolling.
   useEffect(() => {
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = prefersReducedMotion();
     if (!motion.smoothScroll || !finePointer || reduced) return;
 
     const lenis = new Lenis({ lerp: 0.12, anchors: { offset: -72 }, autoRaf: false });
@@ -119,7 +120,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
     root.classList.add("motion-ready");
 
     // Nothing to play: the stylesheet already shows everything.
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = prefersReducedMotion();
     if (motion.reveal === "none") return;
 
     const targets = [...document.querySelectorAll<HTMLElement>("[data-reveal]")].filter((el) => !revealed.has(el));

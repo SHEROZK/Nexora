@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
+import { MOTION_OK } from "@/lib/reducedMotion";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
@@ -24,7 +25,7 @@ export function CaseMotion({ children }: { children: React.ReactNode }) {
       const el = root.current!;
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add(MOTION_OK, () => {
         gsap.fromTo(
           el.querySelectorAll("[data-ec-char]"),
           { yPercent: 115, rotateX: -70 },
@@ -76,8 +77,8 @@ export function CaseMotion({ children }: { children: React.ReactNode }) {
         });
       });
 
-      // The deck fans out on wide screens only; a phone gets the screens one under another.
-      mm.add("(prefers-reduced-motion: no-preference) and (min-width: 900px)", () => {
+      // The deck fans out as the page scrolls, on phones as well; the cards are sized up for a narrow screen in work.css.
+      mm.add(MOTION_OK, () => {
         const deck = el.querySelector<HTMLElement>(".ec-deck");
         const cards = deck ? gsap.utils.toArray<HTMLElement>(".ec-deck__card", deck) : [];
         if (!deck || cards.length < 2) return;

@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import gsap from "gsap";
+import { prefersReducedMotion } from "@/lib/reducedMotion";
 
 /** How many tiles each ring holds, inner to outer. */
 export const RING_COUNTS = [8, 11, 14] as const;
@@ -101,7 +102,7 @@ export function OrbitRings3D({ tiles, control }: { tiles: RingTile[][]; control:
   useEffect(() => {
     const el = host.current;
     if (!el) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = prefersReducedMotion();
 
     let renderer: THREE.WebGLRenderer;
     try {

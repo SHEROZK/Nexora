@@ -4,6 +4,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { motion } from "@/config/site";
+import { MOTION_OK } from "@/lib/reducedMotion";
 
 gsap.registerPlugin(useGSAP);
 
@@ -17,7 +18,7 @@ export function Magnetic({ children, strength = 0.26 }: { children: React.ReactN
       if (!el || !motion.magnetic) return;
 
       const mm = gsap.matchMedia();
-      mm.add("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
+      mm.add(`${MOTION_OK} and (hover: hover) and (pointer: fine)`, () => {
         const xTo = gsap.quickTo(el, "x", { duration: 0.6, ease: "power3.out" });
         const yTo = gsap.quickTo(el, "y", { duration: 0.6, ease: "power3.out" });
 

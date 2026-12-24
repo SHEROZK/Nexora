@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "@/config/site";
 import { cn } from "@/lib/cn";
+import { prefersReducedMotion } from "@/lib/reducedMotion";
 
 const COLOURS = ["#ece7dd", "#ece7dd", "#2c3b63", "#d6c48d", "#9f4a34"];
 const INK = "28, 27, 34";
@@ -39,7 +40,7 @@ export function FlowField({ className }: { className?: string }) {
     const ctx = canvas?.getContext("2d");
     if (!canvas || !box || !ctx) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches || !motion.flowField;
+    const reduced = prefersReducedMotion() || !motion.flowField;
     const random = mulberry32(13102026);
     let width = 1;
     let height = 1;

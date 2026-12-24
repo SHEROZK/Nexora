@@ -4,6 +4,7 @@ import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from "next/font/
 import { motion, motionSpeed, site, siteUrl } from "@/config/site";
 import { services } from "@/content/services";
 import { cn } from "@/lib/cn";
+import { honourReducedMotion, REDUCED_CLASS } from "@/lib/reducedMotion";
 import { siteSchema, siteTitle } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { MotionProvider } from "@/components/motion/MotionProvider";
@@ -82,9 +83,10 @@ export const viewport: Viewport = {
 /**
  * Runs before first paint. Marks the document as scripted so the scroll-reveal
  * starting states apply, and removes them again if the motion system has not
- * started a few seconds later, so content can never stay hidden.
+ * started a few seconds later, so content can never stay hidden. When the site honours
+ * reduced motion, it also marks the document for the reduced-motion styles.
  */
-const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');setTimeout(function(){if(!d.classList.contains('motion-ready'))d.classList.add('reveal-all')},3500)})()`;
+const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');${honourReducedMotion ? `if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('${REDUCED_CLASS}');` : ""}setTimeout(function(){if(!d.classList.contains('motion-ready'))d.classList.add('reveal-all')},3500)})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

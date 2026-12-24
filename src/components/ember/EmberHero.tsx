@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { LogoMark } from "@/components/brand/Logo";
 import { EmberMark3D } from "./EmberMark3D";
+import { MOTION_OK } from "@/lib/reducedMotion";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -25,7 +26,7 @@ export function EmberHero({ lines, kicker, caption, location }: Props) {
       const el = root.current!;
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add(MOTION_OK, () => {
         // Entrance: letters rise out of their lines, then the supporting copy.
         const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
         tl.from(".em-char", { yPercent: 110, rotate: 6, duration: 1.4, stagger: 0.035, clearProps: "transform" }, 0.35)

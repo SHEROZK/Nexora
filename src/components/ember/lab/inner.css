@@ -63,9 +63,8 @@
   text-transform: uppercase;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  [data-direction="ember"] .kt-word > span {
-    transform: none !important;
-    opacity: 1 !important;
-  }
+/* Reduced motion: only while src/lib/reducedMotion.ts honours it. */
+html.reduce-motion [data-direction="ember"] .kt-word > span {
+  transform: none !important;
+  opacity: 1 !important;
 }

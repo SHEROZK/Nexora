@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import { prefersReducedMotion } from "@/lib/reducedMotion";
 
 /**
  * The lab's names on a turning drum: a CSS 3D cylinder of title faces that rolls slowly on its own and
@@ -17,7 +18,7 @@ export function LabDrum({ names }: { names: string[] }) {
   useEffect(() => {
     const el = drum.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion()) return;
     let angle = 0;
     let boost = 0;
     const tick = (_t: number, dt: number) => {

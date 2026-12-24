@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { prefersReducedMotion } from "@/lib/reducedMotion";
 
 /**
  * The real contact form on a card with depth. The card leans toward the pointer only while nobody is typing in it.
@@ -17,7 +18,7 @@ export function FormCard({ serverDelivery }: { serverDelivery: boolean }) {
     const el = root.current;
     const face = card.current;
     if (!el || !face) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = prefersReducedMotion();
 
     // Turn over when the form is replaced by its sent status, and back when it returns.
     let hadForm = Boolean(face.querySelector("form"));

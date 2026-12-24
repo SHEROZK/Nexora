@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { MOTION_OK } from "@/lib/reducedMotion";
 
 gsap.registerPlugin(useGSAP);
 
@@ -18,7 +19,7 @@ export function Envelope({ items }: { items: string[] }) {
       const el = root.current!;
       const body = el.querySelector<HTMLElement>(".ct-env__body")!;
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add(MOTION_OK, () => {
         el.classList.add("is-live");
         const tl = gsap.timeline({ delay: 0.55, defaults: { ease: "expo.out" } });
         tl.fromTo(body, { rotateX: 58, rotateZ: -12, y: 120, opacity: 0 }, { rotateX: 14, rotateZ: -4, y: 0, opacity: 1, duration: 1.6 })

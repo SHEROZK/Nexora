@@ -301,25 +301,24 @@
   color: var(--em-blood);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  [data-direction="ember"] .lab-drum__cyl {
-    transform: rotateY(-10deg);
-  }
-  /* No turning over: the finding sits under the front. */
-  [data-direction="ember"] .lab-card__inner,
-  [data-direction="ember"] .lab-card__inner:hover,
-  [data-direction="ember"] .lab-card__inner.is-turned {
-    transform: none !important;
-    gap: 0.75rem;
-  }
-  [data-direction="ember"] .lab-card__face {
-    grid-area: auto;
-    min-height: 0;
-  }
-  [data-direction="ember"] .lab-card__back {
-    transform: none;
-  }
-  [data-direction="ember"] .lab-card__turn {
-    display: none;
-  }
+/* Reduced motion: only while src/lib/reducedMotion.ts honours it. */
+html.reduce-motion [data-direction="ember"] .lab-drum__cyl {
+  transform: rotateY(-10deg);
+}
+/* No turning over: the finding sits under the front. */
+html.reduce-motion [data-direction="ember"] .lab-card__inner,
+html.reduce-motion [data-direction="ember"] .lab-card__inner:hover,
+html.reduce-motion [data-direction="ember"] .lab-card__inner.is-turned {
+  transform: none !important;
+  gap: 0.75rem;
+}
+html.reduce-motion [data-direction="ember"] .lab-card__face {
+  grid-area: auto;
+  min-height: 0;
+}
+html.reduce-motion [data-direction="ember"] .lab-card__back {
+  transform: none;
+}
+html.reduce-motion [data-direction="ember"] .lab-card__turn {
+  display: none;
 }

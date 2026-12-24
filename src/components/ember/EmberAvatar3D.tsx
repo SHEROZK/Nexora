@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import gsap from "gsap";
+import { prefersReducedMotion } from "@/lib/reducedMotion";
 
 /* ---------------------------------------------------------------------------------------------------------------
  * A hacker in a hoodie and glasses, built from scratch out of the same rounded blocks as the Nexora mark. Nothing comes from a
@@ -182,7 +183,7 @@ export function EmberAvatar3D({ label }: { label: string }) {
   useEffect(() => {
     const el = host.current;
     if (!el) return;
-    return mount(el, window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    return mount(el, prefersReducedMotion());
   }, []);
   return <div ref={host} className="em-avatar" role="img" aria-label={label} />;
 }

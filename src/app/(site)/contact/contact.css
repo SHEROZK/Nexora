@@ -261,10 +261,9 @@
   color: var(--em-blood);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  [data-direction="ember"] .ct-env__body {
-    transform: rotateX(10deg) rotateZ(-3deg);
-  }
+/* Reduced motion: only while src/lib/reducedMotion.ts honours it. */
+html.reduce-motion [data-direction="ember"] .ct-env__body {
+  transform: rotateX(10deg) rotateZ(-3deg);
 }
 @media (max-width: 639px) {
   [data-direction="ember"] .ct-env {

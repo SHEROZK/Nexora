@@ -195,10 +195,8 @@
     scrollbar-width: thin;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    html:not(.lenis) {
-      scroll-behavior: smooth;
-    }
+  html:not(.lenis):not(.reduce-motion) {
+    scroll-behavior: smooth;
   }
 
   body {
@@ -260,17 +258,16 @@
     background: rgb(28 27 34 / 0.72);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    ::before,
-    ::after {
-      animation-duration: 0.01ms !important;
-      animation-delay: 0ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      transition-delay: 0ms !important;
-      scroll-behavior: auto !important;
-    }
+  /* Reduced motion: only while src/lib/reducedMotion.ts honours it. */
+  html.reduce-motion *,
+  html.reduce-motion ::before,
+  html.reduce-motion ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -572,10 +569,9 @@
   transform: none;
   clip-path: inset(0 0 0 0);
 }
-@media (prefers-reduced-motion: reduce) {
-  .js [data-reveal] {
-    opacity: 1;
-    transform: none;
-    clip-path: none;
-  }
+/* Reduced motion: only while src/lib/reducedMotion.ts honours it. */
+html.js.reduce-motion [data-reveal] {
+  opacity: 1;
+  transform: none;
+  clip-path: none;
 }

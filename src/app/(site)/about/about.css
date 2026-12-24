@@ -393,10 +393,9 @@
   border-bottom: 1px solid var(--em-line);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  [data-direction="ember"] .ab-photo__mount {
-    transform: none;
-  }
+/* Reduced motion: only while src/lib/reducedMotion.ts honours it. */
+html.reduce-motion [data-direction="ember"] .ab-photo__mount {
+  transform: none;
 }
 @media (max-width: 640px) {
   [data-direction="ember"] .ab-photo__tag {
